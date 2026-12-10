@@ -1,0 +1,79 @@
+name: Stations
+on:
+  schedule:
+    # Four entries instead of one: the gate exits in seconds when there is
+    # nothing to count, so the extra fires cost almost nothing, and if one is
+    # dropped the next one picks it up.
+    - cron: "7 * * * *"
+    - cron: "22 * * * *"
+    - cron: "37 * * * *"
+    - cron: "52 * * * *"
+  workflow_dispatch:
+    inputs:
+      league: {description: "EPL or ROSHN", default: "EPL"}
+      only: {description: "Station size, 10 or more", default: "1000"}
+      sample: {description: "Every Nth squad", default: "1"}
+permissions:
+  contents: write
+concurrency:
+  group: stations
+  cancel-in-progress: false
+jobs:
+  stations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download the counter script
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tacticanho.vercel.app/stations/crawl-stations.mjs" -o "$RUNNER_TEMP/crawl-stations.mjs"
+          head -n 1 "$RUNNER_TEMP/crawl-stations.mjs" | grep -q '^#!/usr/bin/env node'
+          node --check "$RUNNER_TEMP/crawl-stations.mjs"
+      - name: Gate
+        id: gate
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        timeout-minutes: 45
+        run: |
+          S="$RUNNER_TEMP/crawl-stations.mjs"
+          e=$(node "$S" --league EPL --check --wait-max 30 || echo skip)
+          r=$(node "$S" --league ROSHN --check --wait-max 30 || echo skip)
+          echo "epl=$e" >> "$GITHUB_OUTPUT"
+          echo "roshn=$r" >> "$GITHUB_OUTPUT"
+          echo "EPL $e, ROSHN $r"
+      - name: EPL ladder
+        if: github.event_name == 'schedule' && steps.gate.outputs.epl != 'skip'
+        run: |
+          set -uo pipefail
+          S="$RUNNER_TEMP/crawl-stations.mjs"
+          O=stations/EPL.json
+          fail=0
+          node "$S" --league EPL --max 10000 --out "$O" || fail=1
+          for n in 100000 500000 1000000 2000000; do
+            node "$S" --league EPL --only $n --max $n --pages-step 100 --out "$O" || fail=1
+          done
+          exit $fail
+      - name: ROSHN ladder
+        if: github.event_name == 'schedule' && steps.gate.outputs.roshn != 'skip'
+        run: node "$RUNNER_TEMP/crawl-stations.mjs" --league ROSHN --max 20000 --out stations/ROSHN.json
+      - name: Count one station on demand
+        if: github.event_name == 'workflow_dispatch'
+        run: node "$RUNNER_TEMP/crawl-stations.mjs" --league "${{ inputs.league }}" --only "${{ inputs.only }}" --max "${{ inputs.only }}" --sample "${{ inputs.sample }}" --out "stations/${{ inputs.league }}.json" --force
+      - name: Save the numbers
+        run: |
+          git config user.name "stations-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stations
+          if git diff --staged --quiet; then
+            echo "nothing changed"
+          else
+            git commit -m "stations: round update"
+            git pull --rebase --autostash
+            git push
+          fi

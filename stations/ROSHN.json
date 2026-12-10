@@ -1,0 +1,1026 @@
+{
+  "league": "ROSHN",
+  "gw": 14,
+  "phase": "final",
+  "generatedAt": "2026-12-10T02:38:46.199Z",
+  "entry": 57,
+  "fieldSize": 123628,
+  "squad": [
+    498,
+    496,
+    191,
+    464,
+    328,
+    518,
+    681,
+    658,
+    75,
+    74,
+    677,
+    530,
+    102,
+    56,
+    549
+  ],
+  "captain": 74,
+  "stations": [
+    {
+      "size": 10,
+      "covered": 10,
+      "sampled": false,
+      "pending": false,
+      "phase": "final",
+      "captains": [
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 8,
+          "pct": 80,
+          "points": 18,
+          "bonus": 3
+        },
+        {
+          "element": 649,
+          "name": "Domingues",
+          "club": "KLD",
+          "position": "FWD",
+          "count": 2,
+          "pct": 20,
+          "points": 25,
+          "bonus": 3
+        }
+      ],
+      "help": [
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 10,
+          "pct": 100,
+          "points": 18,
+          "bonus": 3
+        },
+        {
+          "element": 681,
+          "name": "Martinelli",
+          "club": "HIL",
+          "position": "MID",
+          "count": 4,
+          "pct": 40,
+          "points": 16,
+          "bonus": 0
+        },
+        {
+          "element": 677,
+          "name": "Watkins",
+          "club": "HIL",
+          "position": "FWD",
+          "count": 7,
+          "pct": 70,
+          "points": 10,
+          "bonus": 0
+        },
+        {
+          "element": 191,
+          "name": "Mahzari",
+          "club": "HIL",
+          "position": "DEF",
+          "count": 8,
+          "pct": 80,
+          "points": 8,
+          "bonus": 0
+        },
+        {
+          "element": 518,
+          "name": "Iker",
+          "club": "KLD",
+          "position": "MID",
+          "count": 3,
+          "pct": 30,
+          "points": 8,
+          "bonus": 0
+        }
+      ],
+      "hurt": [
+        {
+          "element": 649,
+          "name": "Domingues",
+          "club": "KLD",
+          "position": "FWD",
+          "count": 5,
+          "pct": 50,
+          "points": 25,
+          "bonus": 3
+        },
+        {
+          "element": 24,
+          "name": "A. Mendy",
+          "club": "FSL",
+          "position": "FWD",
+          "count": 3,
+          "pct": 30,
+          "points": 8,
+          "bonus": 1
+        },
+        {
+          "element": 427,
+          "name": "Brownhill",
+          "club": "SHB",
+          "position": "MID",
+          "count": 3,
+          "pct": 30,
+          "points": 8,
+          "bonus": 3
+        },
+        {
+          "element": 22,
+          "name": "Girotto",
+          "club": "FSL",
+          "position": "DEF",
+          "count": 6,
+          "pct": 60,
+          "points": 4,
+          "bonus": 0
+        },
+        {
+          "element": 550,
+          "name": "Sarr",
+          "club": "NEO",
+          "position": "DEF",
+          "count": 5,
+          "pct": 50,
+          "points": 4,
+          "bonus": 0
+        }
+      ]
+    },
+    {
+      "size": 100,
+      "covered": 100,
+      "sampled": false,
+      "pending": false,
+      "phase": "final",
+      "captains": [
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 64,
+          "pct": 64,
+          "points": 18,
+          "bonus": 3
+        },
+        {
+          "element": 649,
+          "name": "Domingues",
+          "club": "KLD",
+          "position": "FWD",
+          "count": 34,
+          "pct": 34,
+          "points": 25,
+          "bonus": 3
+        },
+        {
+          "element": 464,
+          "name": "M. Al Shamat",
+          "club": "QAD",
+          "position": "DEF",
+          "count": 2,
+          "pct": 2,
+          "points": 5,
+          "bonus": 0
+        },
+        {
+          "element": 63,
+          "name": "Nkoudou",
+          "club": "ABH",
+          "position": "MID",
+          "count": 1,
+          "pct": 1,
+          "points": 9,
+          "bonus": 0
+        },
+        {
+          "element": 677,
+          "name": "Watkins",
+          "club": "HIL",
+          "position": "FWD",
+          "count": 1,
+          "pct": 1,
+          "points": 10,
+          "bonus": 0
+        },
+        {
+          "element": 191,
+          "name": "Mahzari",
+          "club": "HIL",
+          "position": "DEF",
+          "count": 1,
+          "pct": 1,
+          "points": 8,
+          "bonus": 0
+        }
+      ],
+      "help": [
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 100,
+          "pct": 100,
+          "points": 18,
+          "bonus": 3
+        },
+        {
+          "element": 681,
+          "name": "Martinelli",
+          "club": "HIL",
+          "position": "MID",
+          "count": 33,
+          "pct": 33,
+          "points": 16,
+          "bonus": 0
+        },
+        {
+          "element": 677,
+          "name": "Watkins",
+          "club": "HIL",
+          "position": "FWD",
+          "count": 79,
+          "pct": 79,
+          "points": 10,
+          "bonus": 0
+        },
+        {
+          "element": 191,
+          "name": "Mahzari",
+          "club": "HIL",
+          "position": "DEF",
+          "count": 75,
+          "pct": 75,
+          "points": 8,
+          "bonus": 0
+        },
+        {
+          "element": 518,
+          "name": "Iker",
+          "club": "KLD",
+          "position": "MID",
+          "count": 36,
+          "pct": 36,
+          "points": 8,
+          "bonus": 0
+        }
+      ],
+      "hurt": [
+        {
+          "element": 649,
+          "name": "Domingues",
+          "club": "KLD",
+          "position": "FWD",
+          "count": 65,
+          "pct": 65,
+          "points": 25,
+          "bonus": 3
+        },
+        {
+          "element": 427,
+          "name": "Brownhill",
+          "club": "SHB",
+          "position": "MID",
+          "count": 31,
+          "pct": 31,
+          "points": 8,
+          "bonus": 3
+        },
+        {
+          "element": 431,
+          "name": "Carrasco",
+          "club": "SHB",
+          "position": "MID",
+          "count": 17,
+          "pct": 17,
+          "points": 14,
+          "bonus": 2
+        },
+        {
+          "element": 339,
+          "name": "Boushal",
+          "club": "NAS",
+          "position": "DEF",
+          "count": 38,
+          "pct": 38,
+          "points": 6,
+          "bonus": 0
+        },
+        {
+          "element": 181,
+          "name": "Koulibaly",
+          "club": "HIL",
+          "position": "DEF",
+          "count": 23,
+          "pct": 23,
+          "points": 8,
+          "bonus": 1
+        }
+      ]
+    },
+    {
+      "size": 1000,
+      "covered": 1000,
+      "sampled": false,
+      "pending": false,
+      "phase": "final",
+      "captains": [
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 709,
+          "pct": 70.9,
+          "points": 18,
+          "bonus": 3
+        },
+        {
+          "element": 649,
+          "name": "Domingues",
+          "club": "KLD",
+          "position": "FWD",
+          "count": 254,
+          "pct": 25.4,
+          "points": 25,
+          "bonus": 3
+        },
+        {
+          "element": 677,
+          "name": "Watkins",
+          "club": "HIL",
+          "position": "FWD",
+          "count": 33,
+          "pct": 3.3,
+          "points": 10,
+          "bonus": 0
+        },
+        {
+          "element": 63,
+          "name": "Nkoudou",
+          "club": "ABH",
+          "position": "MID",
+          "count": 11,
+          "pct": 1.1,
+          "points": 9,
+          "bonus": 0
+        },
+        {
+          "element": 518,
+          "name": "Iker",
+          "club": "KLD",
+          "position": "MID",
+          "count": 9,
+          "pct": 0.9,
+          "points": 8,
+          "bonus": 0
+        },
+        {
+          "element": 681,
+          "name": "Martinelli",
+          "club": "HIL",
+          "position": "MID",
+          "count": 5,
+          "pct": 0.5,
+          "points": 16,
+          "bonus": 0
+        }
+      ],
+      "help": [
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 991,
+          "pct": 99.1,
+          "points": 18,
+          "bonus": 3
+        },
+        {
+          "element": 681,
+          "name": "Martinelli",
+          "club": "HIL",
+          "position": "MID",
+          "count": 264,
+          "pct": 26.4,
+          "points": 16,
+          "bonus": 0
+        },
+        {
+          "element": 677,
+          "name": "Watkins",
+          "club": "HIL",
+          "position": "FWD",
+          "count": 704,
+          "pct": 70.4,
+          "points": 10,
+          "bonus": 0
+        },
+        {
+          "element": 191,
+          "name": "Mahzari",
+          "club": "HIL",
+          "position": "DEF",
+          "count": 641,
+          "pct": 64.1,
+          "points": 8,
+          "bonus": 0
+        },
+        {
+          "element": 518,
+          "name": "Iker",
+          "club": "KLD",
+          "position": "MID",
+          "count": 356,
+          "pct": 35.6,
+          "points": 8,
+          "bonus": 0
+        }
+      ],
+      "hurt": [
+        {
+          "element": 649,
+          "name": "Domingues",
+          "club": "KLD",
+          "position": "FWD",
+          "count": 516,
+          "pct": 51.6,
+          "points": 25,
+          "bonus": 3
+        },
+        {
+          "element": 427,
+          "name": "Brownhill",
+          "club": "SHB",
+          "position": "MID",
+          "count": 316,
+          "pct": 31.6,
+          "points": 8,
+          "bonus": 3
+        },
+        {
+          "element": 200,
+          "name": "Neves",
+          "club": "HIL",
+          "position": "MID",
+          "count": 220,
+          "pct": 22,
+          "points": 10,
+          "bonus": 2
+        },
+        {
+          "element": 431,
+          "name": "Carrasco",
+          "club": "SHB",
+          "position": "MID",
+          "count": 145,
+          "pct": 14.5,
+          "points": 14,
+          "bonus": 2
+        },
+        {
+          "element": 339,
+          "name": "Boushal",
+          "club": "NAS",
+          "position": "DEF",
+          "count": 323,
+          "pct": 32.3,
+          "points": 6,
+          "bonus": 0
+        }
+      ]
+    },
+    {
+      "size": 5000,
+      "covered": 5000,
+      "sampled": false,
+      "pending": false,
+      "phase": "final",
+      "captains": [
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 3625,
+          "pct": 72.5,
+          "points": 18,
+          "bonus": 3
+        },
+        {
+          "element": 649,
+          "name": "Domingues",
+          "club": "KLD",
+          "position": "FWD",
+          "count": 985,
+          "pct": 19.7,
+          "points": 25,
+          "bonus": 3
+        },
+        {
+          "element": 677,
+          "name": "Watkins",
+          "club": "HIL",
+          "position": "FWD",
+          "count": 245,
+          "pct": 4.9,
+          "points": 10,
+          "bonus": 0
+        },
+        {
+          "element": 518,
+          "name": "Iker",
+          "club": "KLD",
+          "position": "MID",
+          "count": 48,
+          "pct": 1,
+          "points": 8,
+          "bonus": 0
+        },
+        {
+          "element": 63,
+          "name": "Nkoudou",
+          "club": "ABH",
+          "position": "MID",
+          "count": 44,
+          "pct": 0.9,
+          "points": 9,
+          "bonus": 0
+        },
+        {
+          "element": 327,
+          "name": "Ronaldo",
+          "club": "NAS",
+          "position": "FWD",
+          "count": 37,
+          "pct": 0.7,
+          "points": 11,
+          "bonus": 3
+        }
+      ],
+      "help": [
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 4813,
+          "pct": 96.3,
+          "points": 18,
+          "bonus": 3
+        },
+        {
+          "element": 681,
+          "name": "Martinelli",
+          "club": "HIL",
+          "position": "MID",
+          "count": 1090,
+          "pct": 21.8,
+          "points": 16,
+          "bonus": 0
+        },
+        {
+          "element": 677,
+          "name": "Watkins",
+          "club": "HIL",
+          "position": "FWD",
+          "count": 3212,
+          "pct": 64.2,
+          "points": 10,
+          "bonus": 0
+        },
+        {
+          "element": 191,
+          "name": "Mahzari",
+          "club": "HIL",
+          "position": "DEF",
+          "count": 2960,
+          "pct": 59.2,
+          "points": 8,
+          "bonus": 0
+        },
+        {
+          "element": 518,
+          "name": "Iker",
+          "club": "KLD",
+          "position": "MID",
+          "count": 1452,
+          "pct": 29,
+          "points": 8,
+          "bonus": 0
+        }
+      ],
+      "hurt": [
+        {
+          "element": 649,
+          "name": "Domingues",
+          "club": "KLD",
+          "position": "FWD",
+          "count": 2102,
+          "pct": 42,
+          "points": 25,
+          "bonus": 3
+        },
+        {
+          "element": 200,
+          "name": "Neves",
+          "club": "HIL",
+          "position": "MID",
+          "count": 1226,
+          "pct": 24.5,
+          "points": 10,
+          "bonus": 2
+        },
+        {
+          "element": 427,
+          "name": "Brownhill",
+          "club": "SHB",
+          "position": "MID",
+          "count": 1479,
+          "pct": 29.6,
+          "points": 8,
+          "bonus": 3
+        },
+        {
+          "element": 431,
+          "name": "Carrasco",
+          "club": "SHB",
+          "position": "MID",
+          "count": 700,
+          "pct": 14,
+          "points": 14,
+          "bonus": 2
+        },
+        {
+          "element": 339,
+          "name": "Boushal",
+          "club": "NAS",
+          "position": "DEF",
+          "count": 1572,
+          "pct": 31.4,
+          "points": 6,
+          "bonus": 0
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "covered": 10000,
+      "sampled": false,
+      "pending": false,
+      "phase": "final",
+      "captains": [
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 7117,
+          "pct": 71.2,
+          "points": 18,
+          "bonus": 3
+        },
+        {
+          "element": 649,
+          "name": "Domingues",
+          "club": "KLD",
+          "position": "FWD",
+          "count": 1675,
+          "pct": 16.8,
+          "points": 25,
+          "bonus": 3
+        },
+        {
+          "element": 677,
+          "name": "Watkins",
+          "club": "HIL",
+          "position": "FWD",
+          "count": 663,
+          "pct": 6.6,
+          "points": 10,
+          "bonus": 0
+        },
+        {
+          "element": 327,
+          "name": "Ronaldo",
+          "club": "NAS",
+          "position": "FWD",
+          "count": 129,
+          "pct": 1.3,
+          "points": 11,
+          "bonus": 3
+        },
+        {
+          "element": 518,
+          "name": "Iker",
+          "club": "KLD",
+          "position": "MID",
+          "count": 103,
+          "pct": 1,
+          "points": 8,
+          "bonus": 0
+        },
+        {
+          "element": 328,
+          "name": "Joao Felix",
+          "club": "NAS",
+          "position": "MID",
+          "count": 86,
+          "pct": 0.9,
+          "points": 6,
+          "bonus": 0
+        }
+      ],
+      "help": [
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 9389,
+          "pct": 93.9,
+          "points": 18,
+          "bonus": 3
+        },
+        {
+          "element": 681,
+          "name": "Martinelli",
+          "club": "HIL",
+          "position": "MID",
+          "count": 1952,
+          "pct": 19.5,
+          "points": 16,
+          "bonus": 0
+        },
+        {
+          "element": 677,
+          "name": "Watkins",
+          "club": "HIL",
+          "position": "FWD",
+          "count": 5937,
+          "pct": 59.4,
+          "points": 10,
+          "bonus": 0
+        },
+        {
+          "element": 191,
+          "name": "Mahzari",
+          "club": "HIL",
+          "position": "DEF",
+          "count": 5588,
+          "pct": 55.9,
+          "points": 8,
+          "bonus": 0
+        },
+        {
+          "element": 518,
+          "name": "Iker",
+          "club": "KLD",
+          "position": "MID",
+          "count": 2469,
+          "pct": 24.7,
+          "points": 8,
+          "bonus": 0
+        }
+      ],
+      "hurt": [
+        {
+          "element": 649,
+          "name": "Domingues",
+          "club": "KLD",
+          "position": "FWD",
+          "count": 3659,
+          "pct": 36.6,
+          "points": 25,
+          "bonus": 3
+        },
+        {
+          "element": 200,
+          "name": "Neves",
+          "club": "HIL",
+          "position": "MID",
+          "count": 2635,
+          "pct": 26.4,
+          "points": 10,
+          "bonus": 2
+        },
+        {
+          "element": 427,
+          "name": "Brownhill",
+          "club": "SHB",
+          "position": "MID",
+          "count": 2857,
+          "pct": 28.6,
+          "points": 8,
+          "bonus": 3
+        },
+        {
+          "element": 431,
+          "name": "Carrasco",
+          "club": "SHB",
+          "position": "MID",
+          "count": 1382,
+          "pct": 13.8,
+          "points": 14,
+          "bonus": 2
+        },
+        {
+          "element": 339,
+          "name": "Boushal",
+          "club": "NAS",
+          "position": "DEF",
+          "count": 3086,
+          "pct": 30.9,
+          "points": 6,
+          "bonus": 0
+        }
+      ]
+    },
+    {
+      "size": 20000,
+      "covered": 19688,
+      "sampled": true,
+      "pending": false,
+      "phase": "final",
+      "captains": [
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 13261,
+          "pct": 67.4,
+          "points": 18,
+          "bonus": 3
+        },
+        {
+          "element": 649,
+          "name": "Domingues",
+          "club": "KLD",
+          "position": "FWD",
+          "count": 2665,
+          "pct": 13.5,
+          "points": 25,
+          "bonus": 3
+        },
+        {
+          "element": 677,
+          "name": "Watkins",
+          "club": "HIL",
+          "position": "FWD",
+          "count": 1628,
+          "pct": 8.3,
+          "points": 10,
+          "bonus": 0
+        },
+        {
+          "element": 327,
+          "name": "Ronaldo",
+          "club": "NAS",
+          "position": "FWD",
+          "count": 467,
+          "pct": 2.4,
+          "points": 11,
+          "bonus": 3
+        },
+        {
+          "element": 328,
+          "name": "Joao Felix",
+          "club": "NAS",
+          "position": "MID",
+          "count": 332,
+          "pct": 1.7,
+          "points": 6,
+          "bonus": 0
+        },
+        {
+          "element": 470,
+          "name": "Quinones",
+          "club": "QAD",
+          "position": "MID",
+          "count": 234,
+          "pct": 1.2,
+          "points": 1,
+          "bonus": 0
+        }
+      ],
+      "help": [
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 17644,
+          "pct": 89.6,
+          "points": 18,
+          "bonus": 3
+        },
+        {
+          "element": 681,
+          "name": "Martinelli",
+          "club": "HIL",
+          "position": "MID",
+          "count": 3135,
+          "pct": 15.9,
+          "points": 16,
+          "bonus": 0
+        },
+        {
+          "element": 677,
+          "name": "Watkins",
+          "club": "HIL",
+          "position": "FWD",
+          "count": 10345,
+          "pct": 52.5,
+          "points": 10,
+          "bonus": 0
+        },
+        {
+          "element": 191,
+          "name": "Mahzari",
+          "club": "HIL",
+          "position": "DEF",
+          "count": 9914,
+          "pct": 50.4,
+          "points": 8,
+          "bonus": 0
+        },
+        {
+          "element": 518,
+          "name": "Iker",
+          "club": "KLD",
+          "position": "MID",
+          "count": 3872,
+          "pct": 19.7,
+          "points": 8,
+          "bonus": 0
+        }
+      ],
+      "hurt": [
+        {
+          "element": 649,
+          "name": "Domingues",
+          "club": "KLD",
+          "position": "FWD",
+          "count": 6191,
+          "pct": 31.4,
+          "points": 25,
+          "bonus": 3
+        },
+        {
+          "element": 200,
+          "name": "Neves",
+          "club": "HIL",
+          "position": "MID",
+          "count": 5544,
+          "pct": 28.2,
+          "points": 10,
+          "bonus": 2
+        },
+        {
+          "element": 427,
+          "name": "Brownhill",
+          "club": "SHB",
+          "position": "MID",
+          "count": 5268,
+          "pct": 26.8,
+          "points": 8,
+          "bonus": 3
+        },
+        {
+          "element": 431,
+          "name": "Carrasco",
+          "club": "SHB",
+          "position": "MID",
+          "count": 2649,
+          "pct": 13.5,
+          "points": 14,
+          "bonus": 2
+        },
+        {
+          "element": 339,
+          "name": "Boushal",
+          "club": "NAS",
+          "position": "DEF",
+          "count": 5508,
+          "pct": 28,
+          "points": 6,
+          "bonus": 0
+        }
+      ]
+    }
+  ]
+}

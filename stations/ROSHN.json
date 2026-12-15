@@ -2,9 +2,9 @@
   "league": "ROSHN",
   "gw": 16,
   "phase": "deadline",
-  "generatedAt": "2026-12-15T15:35:55.450Z",
+  "generatedAt": "2026-12-15T16:12:04.109Z",
   "entry": 57,
-  "fieldSize": 124954,
+  "fieldSize": 124953,
   "squad": [
     498,
     549,
@@ -209,8 +209,8 @@
           "name": "Watkins",
           "club": "HIL",
           "position": "FWD",
-          "count": 64,
-          "pct": 64,
+          "count": 65,
+          "pct": 65,
           "points": 0,
           "bonus": 0
         },
@@ -219,8 +219,8 @@
           "name": "Mahzari",
           "club": "HIL",
           "position": "DEF",
-          "count": 35,
-          "pct": 35,
+          "count": 34,
+          "pct": 34,
           "points": 0,
           "bonus": 0
         },
@@ -229,9 +229,19 @@
           "name": "M. Al Shamat",
           "club": "QAD",
           "position": "DEF",
-          "count": 25,
-          "pct": 25,
+          "count": 24,
+          "pct": 24,
           "points": 1,
+          "bonus": 0
+        },
+        {
+          "element": 681,
+          "name": "Martinelli",
+          "club": "HIL",
+          "position": "MID",
+          "count": 19,
+          "pct": 19,
+          "points": 0,
           "bonus": 0
         },
         {
@@ -239,8 +249,8 @@
           "name": "Danilo Pereira",
           "club": "ITT",
           "position": "DEF",
-          "count": 19,
-          "pct": 19,
+          "count": 18,
+          "pct": 18,
           "points": 0,
           "bonus": 0
         },
@@ -249,16 +259,6 @@
           "name": "T. Hernandez",
           "club": "HIL",
           "position": "DEF",
-          "count": 18,
-          "pct": 18,
-          "points": 0,
-          "bonus": 0
-        },
-        {
-          "element": 681,
-          "name": "Martinelli",
-          "club": "HIL",
-          "position": "MID",
           "count": 17,
           "pct": 17,
           "points": 0,
@@ -287,16 +287,6 @@
           "bonus": 0
         },
         {
-          "element": 530,
-          "name": "Bulka",
-          "club": "NEO",
-          "position": "GK",
-          "count": 22,
-          "pct": 22,
-          "points": 0,
-          "bonus": 0
-        },
-        {
           "element": 286,
           "name": "Faris Abdi",
           "club": "ITT",
@@ -307,12 +297,22 @@
           "bonus": 0
         },
         {
+          "element": 530,
+          "name": "Bulka",
+          "club": "NEO",
+          "position": "GK",
+          "count": 24,
+          "pct": 24,
+          "points": 0,
+          "bonus": 0
+        },
+        {
           "element": 518,
           "name": "Iker",
           "club": "KLD",
           "position": "MID",
-          "count": 30,
-          "pct": 30,
+          "count": 31,
+          "pct": 31,
           "points": 0,
           "bonus": 0
         }
@@ -333,8 +333,8 @@
           "name": "Danilo Pereira",
           "club": "ITT",
           "position": "DEF",
-          "count": 52,
-          "pct": 52,
+          "count": 50,
+          "pct": 50,
           "points": 0,
           "bonus": 0
         },
@@ -382,8 +382,8 @@
           "name": "Watkins",
           "club": "HIL",
           "position": "FWD",
-          "count": 578,
-          "pct": 57.8,
+          "count": 573,
+          "pct": 57.3,
           "points": 0,
           "bonus": 0
         },
@@ -392,8 +392,8 @@
           "name": "Mahzari",
           "club": "HIL",
           "position": "DEF",
-          "count": 339,
-          "pct": 33.9,
+          "count": 342,
+          "pct": 34.2,
           "points": 0,
           "bonus": 0
         },
@@ -402,8 +402,8 @@
           "name": "M. Al Shamat",
           "club": "QAD",
           "position": "DEF",
-          "count": 264,
-          "pct": 26.4,
+          "count": 262,
+          "pct": 26.2,
           "points": 1,
           "bonus": 0
         },
@@ -412,18 +412,8 @@
           "name": "Danilo Pereira",
           "club": "ITT",
           "position": "DEF",
-          "count": 230,
-          "pct": 23,
-          "points": 0,
-          "bonus": 0
-        },
-        {
-          "element": 210,
-          "name": "T. Hernandez",
-          "club": "HIL",
-          "position": "DEF",
-          "count": 158,
-          "pct": 15.8,
+          "count": 228,
+          "pct": 22.8,
           "points": 0,
           "bonus": 0
         },
@@ -432,8 +422,18 @@
           "name": "Martinelli",
           "club": "HIL",
           "position": "MID",
-          "count": 157,
-          "pct": 15.7,
+          "count": 160,
+          "pct": 16,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 210,
+          "name": "T. Hernandez",
+          "club": "HIL",
+          "position": "DEF",
+          "count": 156,
+          "pct": 15.6,
           "points": 0,
           "bonus": 0
         }
@@ -444,8 +444,8 @@
           "name": "Zeze",
           "club": "NEO",
           "position": "DEF",
-          "count": 103,
-          "pct": 10.3,
+          "count": 100,
+          "pct": 10,
           "points": 0,
           "bonus": 0
         },
@@ -464,8 +464,8 @@
           "name": "Bulka",
           "club": "NEO",
           "position": "GK",
-          "count": 242,
-          "pct": 24.2,
+          "count": 240,
+          "pct": 24,
           "points": 0,
           "bonus": 0
         },
@@ -474,8 +474,8 @@
           "name": "Faris Abdi",
           "club": "ITT",
           "position": "DEF",
-          "count": 254,
-          "pct": 25.4,
+          "count": 258,
+          "pct": 25.8,
           "points": 0,
           "bonus": 0
         },
@@ -484,8 +484,8 @@
           "name": "Iker",
           "club": "KLD",
           "position": "MID",
-          "count": 285,
-          "pct": 28.5,
+          "count": 289,
+          "pct": 28.9,
           "points": 0,
           "bonus": 0
         }
@@ -496,8 +496,8 @@
           "name": "Brownhill",
           "club": "SHB",
           "position": "MID",
-          "count": 533,
-          "pct": 53.3,
+          "count": 529,
+          "pct": 52.9,
           "points": 0,
           "bonus": 0
         },
@@ -506,8 +506,8 @@
           "name": "Danilo Pereira",
           "club": "ITT",
           "position": "DEF",
-          "count": 464,
-          "pct": 46.4,
+          "count": 454,
+          "pct": 45.4,
           "points": 0,
           "bonus": 0
         },
@@ -516,18 +516,8 @@
           "name": "Neves",
           "club": "HIL",
           "position": "MID",
-          "count": 278,
-          "pct": 27.8,
-          "points": 0,
-          "bonus": 0
-        },
-        {
-          "element": 22,
-          "name": "Girotto",
-          "club": "FSL",
-          "position": "DEF",
-          "count": 266,
-          "pct": 26.6,
+          "count": 269,
+          "pct": 26.9,
           "points": 0,
           "bonus": 0
         },
@@ -536,8 +526,18 @@
           "name": "Rajkovic",
           "club": "ITT",
           "position": "GK",
-          "count": 265,
-          "pct": 26.5,
+          "count": 266,
+          "pct": 26.6,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 22,
+          "name": "Girotto",
+          "club": "FSL",
+          "position": "DEF",
+          "count": 264,
+          "pct": 26.4,
           "points": 0,
           "bonus": 0
         }
@@ -555,8 +555,8 @@
           "name": "Watkins",
           "club": "HIL",
           "position": "FWD",
-          "count": 2653,
-          "pct": 53.1,
+          "count": 2646,
+          "pct": 52.9,
           "points": 0,
           "bonus": 0
         },
@@ -565,8 +565,8 @@
           "name": "Mahzari",
           "club": "HIL",
           "position": "DEF",
-          "count": 1449,
-          "pct": 29,
+          "count": 1426,
+          "pct": 28.5,
           "points": 0,
           "bonus": 0
         },
@@ -575,8 +575,8 @@
           "name": "M. Al Shamat",
           "club": "QAD",
           "position": "DEF",
-          "count": 1090,
-          "pct": 21.8,
+          "count": 1056,
+          "pct": 21.1,
           "points": 1,
           "bonus": 0
         },
@@ -585,18 +585,8 @@
           "name": "Danilo Pereira",
           "club": "ITT",
           "position": "DEF",
-          "count": 1025,
-          "pct": 20.5,
-          "points": 0,
-          "bonus": 0
-        },
-        {
-          "element": 210,
-          "name": "T. Hernandez",
-          "club": "HIL",
-          "position": "DEF",
-          "count": 649,
-          "pct": 13,
+          "count": 1002,
+          "pct": 20,
           "points": 0,
           "bonus": 0
         },
@@ -605,8 +595,18 @@
           "name": "Martinelli",
           "club": "HIL",
           "position": "MID",
-          "count": 648,
-          "pct": 13,
+          "count": 665,
+          "pct": 13.3,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 210,
+          "name": "T. Hernandez",
+          "club": "HIL",
+          "position": "DEF",
+          "count": 655,
+          "pct": 13.1,
           "points": 0,
           "bonus": 0
         }
@@ -617,8 +617,8 @@
           "name": "Zeze",
           "club": "NEO",
           "position": "DEF",
-          "count": 537,
-          "pct": 10.7,
+          "count": 527,
+          "pct": 10.5,
           "points": 0,
           "bonus": 0
         },
@@ -627,8 +627,8 @@
           "name": "A. Al Faraj",
           "club": "DIR",
           "position": "DEF",
-          "count": 596,
-          "pct": 11.9,
+          "count": 605,
+          "pct": 12.1,
           "points": 0,
           "bonus": 0
         },
@@ -637,8 +637,8 @@
           "name": "Iker",
           "club": "KLD",
           "position": "MID",
-          "count": 1182,
-          "pct": 23.6,
+          "count": 1191,
+          "pct": 23.8,
           "points": 0,
           "bonus": 0
         },
@@ -647,7 +647,7 @@
           "name": "Faris Abdi",
           "club": "ITT",
           "position": "DEF",
-          "count": 1217,
+          "count": 1213,
           "pct": 24.3,
           "points": 0,
           "bonus": 0
@@ -657,8 +657,8 @@
           "name": "Bulka",
           "club": "NEO",
           "position": "GK",
-          "count": 1221,
-          "pct": 24.4,
+          "count": 1251,
+          "pct": 25,
           "points": 0,
           "bonus": 0
         }
@@ -669,7 +669,7 @@
           "name": "Brownhill",
           "club": "SHB",
           "position": "MID",
-          "count": 2500,
+          "count": 2499,
           "pct": 50,
           "points": 0,
           "bonus": 0
@@ -679,8 +679,8 @@
           "name": "Danilo Pereira",
           "club": "ITT",
           "position": "DEF",
-          "count": 1997,
-          "pct": 39.9,
+          "count": 1950,
+          "pct": 39,
           "points": 0,
           "bonus": 0
         },
@@ -689,8 +689,8 @@
           "name": "Ilenikhena",
           "club": "ITT",
           "position": "FWD",
-          "count": 1596,
-          "pct": 31.9,
+          "count": 1589,
+          "pct": 31.8,
           "points": 0,
           "bonus": 0
         },
@@ -699,8 +699,8 @@
           "name": "Neves",
           "club": "HIL",
           "position": "MID",
-          "count": 1536,
-          "pct": 30.7,
+          "count": 1516,
+          "pct": 30.3,
           "points": 0,
           "bonus": 0
         },
@@ -709,8 +709,181 @@
           "name": "Koulibaly",
           "club": "HIL",
           "position": "DEF",
-          "count": 1410,
-          "pct": 28.2,
+          "count": 1433,
+          "pct": 28.7,
+          "points": 0,
+          "bonus": 0
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "covered": 10000,
+      "sampled": false,
+      "pending": false,
+      "phase": "deadline",
+      "captains": [
+        {
+          "element": 677,
+          "name": "Watkins",
+          "club": "HIL",
+          "position": "FWD",
+          "count": 4926,
+          "pct": 49.3,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 191,
+          "name": "Mahzari",
+          "club": "HIL",
+          "position": "DEF",
+          "count": 2385,
+          "pct": 23.8,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 464,
+          "name": "M. Al Shamat",
+          "club": "QAD",
+          "position": "DEF",
+          "count": 1732,
+          "pct": 17.3,
+          "points": 1,
+          "bonus": 0
+        },
+        {
+          "element": 288,
+          "name": "Danilo Pereira",
+          "club": "ITT",
+          "position": "DEF",
+          "count": 1628,
+          "pct": 16.3,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 74,
+          "name": "Toney",
+          "club": "AHL",
+          "position": "FWD",
+          "count": 1610,
+          "pct": 16.1,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 681,
+          "name": "Martinelli",
+          "club": "HIL",
+          "position": "MID",
+          "count": 1141,
+          "pct": 11.4,
+          "points": 0,
+          "bonus": 0
+        }
+      ],
+      "help": [
+        {
+          "element": 56,
+          "name": "A. Al Faraj",
+          "club": "DIR",
+          "position": "DEF",
+          "count": 1130,
+          "pct": 11.3,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 549,
+          "name": "Zeze",
+          "club": "NEO",
+          "position": "DEF",
+          "count": 1144,
+          "pct": 11.4,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 518,
+          "name": "Iker",
+          "club": "KLD",
+          "position": "MID",
+          "count": 1993,
+          "pct": 19.9,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 286,
+          "name": "Faris Abdi",
+          "club": "ITT",
+          "position": "DEF",
+          "count": 2223,
+          "pct": 22.2,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 530,
+          "name": "Bulka",
+          "club": "NEO",
+          "position": "GK",
+          "count": 2467,
+          "pct": 24.7,
+          "points": 0,
+          "bonus": 0
+        }
+      ],
+      "hurt": [
+        {
+          "element": 427,
+          "name": "Brownhill",
+          "club": "SHB",
+          "position": "MID",
+          "count": 4722,
+          "pct": 47.2,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 273,
+          "name": "Ilenikhena",
+          "club": "ITT",
+          "position": "FWD",
+          "count": 3602,
+          "pct": 36,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 288,
+          "name": "Danilo Pereira",
+          "club": "ITT",
+          "position": "DEF",
+          "count": 3480,
+          "pct": 34.8,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 200,
+          "name": "Neves",
+          "club": "HIL",
+          "position": "MID",
+          "count": 3261,
+          "pct": 32.6,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 181,
+          "name": "Koulibaly",
+          "club": "HIL",
+          "position": "DEF",
+          "count": 2775,
+          "pct": 27.8,
           "points": 0,
           "bonus": 0
         }
@@ -728,8 +901,8 @@
           "name": "Watkins",
           "club": "HIL",
           "position": "FWD",
-          "count": 8765,
-          "pct": 43.8,
+          "count": 8728,
+          "pct": 43.6,
           "points": 0,
           "bonus": 0
         },
@@ -738,8 +911,8 @@
           "name": "Toney",
           "club": "AHL",
           "position": "FWD",
-          "count": 4572,
-          "pct": 22.9,
+          "count": 4597,
+          "pct": 23,
           "points": 0,
           "bonus": 0
         },
@@ -748,8 +921,8 @@
           "name": "Mahzari",
           "club": "HIL",
           "position": "DEF",
-          "count": 3660,
-          "pct": 18.3,
+          "count": 3616,
+          "pct": 18.1,
           "points": 0,
           "bonus": 0
         },
@@ -758,8 +931,8 @@
           "name": "M. Al Shamat",
           "club": "QAD",
           "position": "DEF",
-          "count": 2567,
-          "pct": 12.8,
+          "count": 2535,
+          "pct": 12.7,
           "points": 1,
           "bonus": 0
         },
@@ -768,8 +941,8 @@
           "name": "Danilo Pereira",
           "club": "ITT",
           "position": "DEF",
-          "count": 2429,
-          "pct": 12.1,
+          "count": 2400,
+          "pct": 12,
           "points": 0,
           "bonus": 0
         },
@@ -778,8 +951,8 @@
           "name": "Martinelli",
           "club": "HIL",
           "position": "MID",
-          "count": 1783,
-          "pct": 8.9,
+          "count": 1770,
+          "pct": 8.8,
           "points": 0,
           "bonus": 0
         }
@@ -790,8 +963,8 @@
           "name": "A. Al Faraj",
           "club": "DIR",
           "position": "DEF",
-          "count": 2027,
-          "pct": 10.1,
+          "count": 2051,
+          "pct": 10.3,
           "points": 0,
           "bonus": 0
         },
@@ -800,7 +973,7 @@
           "name": "Zeze",
           "club": "NEO",
           "position": "DEF",
-          "count": 2414,
+          "count": 2419,
           "pct": 12.1,
           "points": 0,
           "bonus": 0
@@ -810,8 +983,8 @@
           "name": "Iker",
           "club": "KLD",
           "position": "MID",
-          "count": 3230,
-          "pct": 16.2,
+          "count": 3215,
+          "pct": 16.1,
           "points": 0,
           "bonus": 0
         },
@@ -820,7 +993,7 @@
           "name": "Faris Abdi",
           "club": "ITT",
           "position": "DEF",
-          "count": 3887,
+          "count": 3889,
           "pct": 19.4,
           "points": 0,
           "bonus": 0
@@ -830,7 +1003,7 @@
           "name": "Mathias",
           "club": "SHB",
           "position": "FWD",
-          "count": 4247,
+          "count": 4246,
           "pct": 21.2,
           "points": 0,
           "bonus": 0
@@ -842,8 +1015,8 @@
           "name": "Brownhill",
           "club": "SHB",
           "position": "MID",
-          "count": 8600,
-          "pct": 43,
+          "count": 8531,
+          "pct": 42.7,
           "points": 0,
           "bonus": 0
         },
@@ -862,8 +1035,8 @@
           "name": "Neves",
           "club": "HIL",
           "position": "MID",
-          "count": 6965,
-          "pct": 34.8,
+          "count": 6917,
+          "pct": 34.6,
           "points": 0,
           "bonus": 0
         },
@@ -872,8 +1045,8 @@
           "name": "Danilo Pereira",
           "club": "ITT",
           "position": "DEF",
-          "count": 6076,
-          "pct": 30.4,
+          "count": 6024,
+          "pct": 30.1,
           "points": 0,
           "bonus": 0
         },
@@ -882,8 +1055,8 @@
           "name": "Joao Felix",
           "club": "NAS",
           "position": "MID",
-          "count": 5694,
-          "pct": 28.5,
+          "count": 5690,
+          "pct": 28.4,
           "points": 0,
           "bonus": 0
         }

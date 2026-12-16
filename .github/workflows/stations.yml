@@ -106,6 +106,7 @@ jobs:
       # named there). Never fails the run; with no Telegram secrets it prints one
       # line and exits 0.
       - name: Alert on pending stations
+        id: pending
         if: success()
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -130,7 +131,7 @@ jobs:
           if [ -f "$LOG" ]; then
             FROM_LOG=$(grep -F 'is pending this run' "$LOG" \
               | sed -E 's/^([A-Z]+): station ([0-9]+) is pending this run.*/• \1 · محطة \2 · العدّ الجديد ناقص (اتحفظ العدّ القديم)/' \
-              | sort -u)
+              | sort -u || true)
             [ -n "$FROM_LOG" ] && BODY="${BODY}${FROM_LOG}"$'\n'
           fi
           BODY=$(printf '%s' "$BODY" | sed '/^$/d' | sort -u)
@@ -166,6 +167,7 @@ jobs:
           elif [ "${{ steps.epl.outcome }}" = "failure" ]; then FAILED="EPL stations"
           elif [ "${{ steps.roshn.outcome }}" = "failure" ]; then FAILED="ROSHN stations"
           elif [ "${{ steps.save.outcome }}" = "failure" ]; then FAILED="Save the numbers"
+          elif [ "${{ steps.pending.outcome }}" = "failure" ]; then FAILED="Alert on pending stations"
           fi
           LEAGUE="BOTH"
           if [ "$FAILED" = "EPL stations" ]; then LEAGUE="EPL"

@@ -12,6 +12,7 @@ on:
     inputs:
       league: {description: "EPL, ROSHN or BOTH", default: "BOTH"}
       station: {description: "One station size, or empty for the whole ladder", default: ""}
+      force: {description: "Recount even if this round is already counted (never before the deadline)", type: choice, options: ["false", "true"], default: "false"}
       only: {description: "kept for compatibility; ignored", default: ""}
       sample: {description: "kept for compatibility; ignored", default: ""}
 permissions:
@@ -22,9 +23,9 @@ concurrency:
 jobs:
   stations:
     runs-on: ubuntu-latest
-    # The whole ladder is now one short run per league (about 4,000 squads for
-    # EPL and 2,500 for ROSHN), so the old 120-minute ceiling is no longer the
-    # safety net it was: a run that reaches this limit is broken, not slow.
+    # The whole ladder is now one short run per league (about 4,500 squads for
+    # EPL and 2,500 for ROSHN), so a run that reaches this limit is broken, not
+    # slow.
     timeout-minutes: 60
     steps:
       - name: Checkout
@@ -34,6 +35,7 @@ jobs:
         with:
           node-version: "20"
       - name: Download the counter script
+        id: download
         run: |
           set -euo pipefail
           curl -fsSL "https://tacticanho.vercel.app/stations/crawl-stations.mjs" -o "$RUNNER_TEMP/crawl-stations.mjs"
@@ -54,26 +56,33 @@ jobs:
       # One command per league now: every station comes out of the same read, so
       # there is no ladder of separate dispatches to keep in step.
       - name: EPL stations
+        id: epl
         if: (github.event_name == 'schedule' && steps.gate.outputs.epl != 'skip') || (github.event_name == 'workflow_dispatch' && (inputs.league == 'EPL' || inputs.league == 'BOTH'))
         run: |
           set -uo pipefail
           S="$RUNNER_TEMP/crawl-stations.mjs"
+          FORCE=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then FORCE="--force"; fi
           if [ -n "${{ inputs.station }}" ] && [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             node "$S" --league EPL --only "${{ inputs.station }}" --force --out stations/EPL.json
           else
-            node "$S" --league EPL --out stations/EPL.json
+            node "$S" --league EPL $FORCE --out stations/EPL.json
           fi
       - name: ROSHN stations
+        id: roshn
         if: (github.event_name == 'schedule' && steps.gate.outputs.roshn != 'skip') || (github.event_name == 'workflow_dispatch' && (inputs.league == 'ROSHN' || inputs.league == 'BOTH'))
         run: |
           set -uo pipefail
           S="$RUNNER_TEMP/crawl-stations.mjs"
+          FORCE=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then FORCE="--force"; fi
           if [ -n "${{ inputs.station }}" ] && [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             node "$S" --league ROSHN --only "${{ inputs.station }}" --force --out stations/ROSHN.json
           else
-            node "$S" --league ROSHN --out stations/ROSHN.json
+            node "$S" --league ROSHN $FORCE --out stations/ROSHN.json
           fi
       - name: Save the numbers
+        id: save
         run: |
           git config user.name "stations-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -85,3 +94,40 @@ jobs:
             git pull --rebase --autostash
             git push
           fi
+      # Failure alert. Deliberately the last step and never allowed to fail the
+      # run itself: with no secrets set it prints one line and exits 0, and the
+      # curl ends in `|| true` so a Telegram outage cannot change the outcome.
+      - name: Alert on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -uo pipefail
+          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
+            echo "Telegram secrets are not set — skipping the alert."
+            exit 0
+          fi
+          FAILED="unknown"
+          if [ "${{ steps.download.outcome }}" = "failure" ]; then FAILED="Download the counter script"
+          elif [ "${{ steps.epl.outcome }}" = "failure" ]; then FAILED="EPL stations"
+          elif [ "${{ steps.roshn.outcome }}" = "failure" ]; then FAILED="ROSHN stations"
+          elif [ "${{ steps.save.outcome }}" = "failure" ]; then FAILED="Save the numbers"
+          fi
+          LEAGUE="BOTH"
+          if [ "$FAILED" = "EPL stations" ]; then LEAGUE="EPL"
+          elif [ "$FAILED" = "ROSHN stations" ]; then LEAGUE="ROSHN"
+          fi
+          EPL_GW=$(curl -fsS --max-time 20 "https://fantasy.premierleague.com/api/entry/51729/" | jq -r '.current_event // "?"' 2>/dev/null || echo "?")
+          ROSHN_GW=$(curl -fsS --max-time 20 "https://en.fantasy.spl.com.sa/api/entry/57/" | jq -r '.current_event // "?"' 2>/dev/null || echo "?")
+          GW="EPL جولة ${EPL_GW} · ROSHN جولة ${ROSHN_GW}"
+          if [ "$LEAGUE" = "EPL" ]; then GW="جولة ${EPL_GW}"; fi
+          if [ "$LEAGUE" = "ROSHN" ]; then GW="جولة ${ROSHN_GW}"; fi
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          TEXT="⚠️ محطات الترتيب فشلت"$'\n'"الدوري: ${LEAGUE} (${GW})"$'\n'"الخطوة: ${FAILED}"$'\n'"التشغيل: ${RUN_URL}"
+          echo "Sending the alert: ${LEAGUE} / ${FAILED}"
+          curl -sS --fail-with-body --max-time 20 -X POST \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${TEXT}" \
+            --data-urlencode "disable_web_page_preview=true" || true

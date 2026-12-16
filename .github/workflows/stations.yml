@@ -10,10 +10,10 @@ on:
     - cron: "52 * * * *"
   workflow_dispatch:
     inputs:
-      league: {description: "EPL or ROSHN", default: "EPL"}
-      only: {description: "Station size, 10 or more", default: "1000"}
-      sample: {description: "Every Nth squad", default: "1"}
-      station: {description: "One station size for a single count; leave empty to run the whole ladder", default: ""}
+      league: {description: "EPL, ROSHN or BOTH", default: "BOTH"}
+      station: {description: "One station size, or empty for the whole ladder", default: ""}
+      only: {description: "kept for compatibility; ignored", default: ""}
+      sample: {description: "kept for compatibility; ignored", default: ""}
 permissions:
   contents: write
 concurrency:
@@ -22,7 +22,10 @@ concurrency:
 jobs:
   stations:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # The whole ladder is now one short run per league (about 4,000 squads for
+    # EPL and 2,500 for ROSHN), so the old 120-minute ceiling is no longer the
+    # safety net it was: a run that reaches this limit is broken, not slow.
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,7 +41,7 @@ jobs:
           node --check "$RUNNER_TEMP/crawl-stations.mjs"
       - name: Gate
         id: gate
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.station == '')
+        if: github.event_name == 'schedule'
         continue-on-error: true
         timeout-minutes: 45
         run: |
@@ -48,24 +51,28 @@ jobs:
           echo "epl=$e" >> "$GITHUB_OUTPUT"
           echo "roshn=$r" >> "$GITHUB_OUTPUT"
           echo "EPL $e, ROSHN $r"
-      - name: EPL ladder
-        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.station == '')) && steps.gate.outputs.epl != 'skip'
+      # One command per league now: every station comes out of the same read, so
+      # there is no ladder of separate dispatches to keep in step.
+      - name: EPL stations
+        if: (github.event_name == 'schedule' && steps.gate.outputs.epl != 'skip') || (github.event_name == 'workflow_dispatch' && (inputs.league == 'EPL' || inputs.league == 'BOTH'))
         run: |
           set -uo pipefail
           S="$RUNNER_TEMP/crawl-stations.mjs"
-          O=stations/EPL.json
-          fail=0
-          node "$S" --league EPL --max 10000 --out "$O" || fail=1
-          for n in 100000 500000 1000000 2000000; do
-            node "$S" --league EPL --only $n --max $n --pages-step 100 --out "$O" || fail=1
-          done
-          exit $fail
-      - name: ROSHN ladder
-        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.station == '')) && steps.gate.outputs.roshn != 'skip'
-        run: node "$RUNNER_TEMP/crawl-stations.mjs" --league ROSHN --max 20000 --out stations/ROSHN.json
-      - name: Count one station on demand
-        if: github.event_name == 'workflow_dispatch' && github.event.inputs.station != ''
-        run: node "$RUNNER_TEMP/crawl-stations.mjs" --league "${{ inputs.league }}" --only "${{ inputs.station }}" --max "${{ inputs.station }}" --sample "${{ inputs.sample }}" --out "stations/${{ inputs.league }}.json" --force
+          if [ -n "${{ inputs.station }}" ] && [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node "$S" --league EPL --only "${{ inputs.station }}" --force --out stations/EPL.json
+          else
+            node "$S" --league EPL --out stations/EPL.json
+          fi
+      - name: ROSHN stations
+        if: (github.event_name == 'schedule' && steps.gate.outputs.roshn != 'skip') || (github.event_name == 'workflow_dispatch' && (inputs.league == 'ROSHN' || inputs.league == 'BOTH'))
+        run: |
+          set -uo pipefail
+          S="$RUNNER_TEMP/crawl-stations.mjs"
+          if [ -n "${{ inputs.station }}" ] && [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node "$S" --league ROSHN --only "${{ inputs.station }}" --force --out stations/ROSHN.json
+          else
+            node "$S" --league ROSHN --out stations/ROSHN.json
+          fi
       - name: Save the numbers
         run: |
           git config user.name "stations-bot"

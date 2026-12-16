@@ -2,7 +2,7 @@
   "league": "EPL",
   "gw": 15,
   "phase": "final",
-  "generatedAt": "2026-12-15T12:31:29.470Z",
+  "generatedAt": "2026-12-16T15:41:42.736Z",
   "entry": 51729,
   "fieldSize": 11352449,
   "squad": [
@@ -23,13 +23,73 @@
     279
   ],
   "captain": 411,
+  "sampling": {
+    "method": "stratified-v1",
+    "seed": 20261216,
+    "squadsPerRun": 4500,
+    "plan": [
+      {
+        "lo": 1,
+        "hi": 1000,
+        "sample": "all"
+      },
+      {
+        "lo": 1001,
+        "hi": 5000,
+        "sample": 500
+      },
+      {
+        "lo": 5001,
+        "hi": 10000,
+        "sample": 500
+      },
+      {
+        "lo": 10001,
+        "hi": 100000,
+        "sample": 1000
+      },
+      {
+        "lo": 100001,
+        "hi": 500000,
+        "sample": 500
+      },
+      {
+        "lo": 500001,
+        "hi": 1000000,
+        "sample": 500
+      },
+      {
+        "lo": 1000001,
+        "hi": 2000000,
+        "sample": 500
+      }
+    ]
+  },
   "stations": [
     {
       "size": 1000,
       "covered": 1000,
+      "teams": 1000,
       "sampled": false,
+      "weighted": true,
+      "method": "stratified-v1",
+      "seed": 20261216,
       "pending": false,
       "phase": "final",
+      "sample": {
+        "teams": 1000,
+        "of": 1000,
+        "bands": [
+          {
+            "lo": 1,
+            "hi": 1000,
+            "ranks": 1000,
+            "teams": 1000,
+            "weight": 1,
+            "full": true
+          }
+        ]
+      },
       "captains": [
         {
           "element": 411,
@@ -37,6 +97,7 @@
           "club": "MCI",
           "position": "FWD",
           "count": 863,
+          "raw": 863,
           "pct": 86.3,
           "points": 6,
           "bonus": 0
@@ -47,6 +108,7 @@
           "club": "MUN",
           "position": "MID",
           "count": 51,
+          "raw": 51,
           "pct": 5.1,
           "points": 3,
           "bonus": 1
@@ -57,6 +119,7 @@
           "club": "AVL",
           "position": "FWD",
           "count": 34,
+          "raw": 34,
           "pct": 3.4,
           "points": 20,
           "bonus": 3
@@ -67,6 +130,7 @@
           "club": "NEW",
           "position": "MID",
           "count": 16,
+          "raw": 16,
           "pct": 1.6,
           "points": 3,
           "bonus": 0
@@ -77,6 +141,7 @@
           "club": "LIV",
           "position": "MID",
           "count": 9,
+          "raw": 9,
           "pct": 0.9,
           "points": 3,
           "bonus": 0
@@ -87,71 +152,40 @@
           "club": "CRY",
           "position": "FWD",
           "count": 8,
+          "raw": 8,
           "pct": 0.8,
           "points": 13,
           "bonus": 3
         }
       ],
-      "help": [
+      "eo": [
         {
-          "element": 279,
-          "name": "Ajayi",
-          "club": "HUL",
-          "position": "DEF",
-          "count": 9,
-          "pct": 0.9,
-          "points": 9,
-          "bonus": 1
-        },
-        {
-          "element": 111,
-          "name": "Steele",
-          "club": "BHA",
-          "position": "GK",
-          "count": 18,
-          "pct": 1.8,
-          "points": 0,
-          "bonus": 0
-        },
-        {
-          "element": 449,
-          "name": "Hall",
-          "club": "NEW",
-          "position": "DEF",
-          "count": 72,
-          "pct": 7.2,
-          "points": 9,
-          "bonus": 1
-        },
-        {
-          "element": 379,
-          "name": "Isak",
-          "club": "LIV",
+          "element": 411,
+          "name": "Haaland",
+          "club": "MCI",
           "position": "FWD",
-          "count": 107,
-          "pct": 10.7,
-          "points": 2,
+          "count": 1853,
+          "pct": 185.3,
+          "points": 6,
           "bonus": 0
         },
         {
-          "element": 8,
-          "name": "Calafiori",
-          "club": "ARS",
-          "position": "DEF",
-          "count": 191,
-          "pct": 19.1,
-          "points": 5,
-          "bonus": 0
-        }
-      ],
-      "hurt": [
+          "element": 166,
+          "name": "N.Jackson",
+          "club": "AVL",
+          "position": "FWD",
+          "count": 907,
+          "pct": 90.7,
+          "points": 20,
+          "bonus": 3
+        },
         {
           "element": 124,
           "name": "Groß",
           "club": "BHA",
           "position": "MID",
-          "count": 885,
-          "pct": 88.5,
+          "count": 889,
+          "pct": 88.9,
           "points": 10,
           "bonus": 3
         },
@@ -166,11 +200,113 @@
           "bonus": 0
         },
         {
+          "element": 366,
+          "name": "Wirtz",
+          "club": "LIV",
+          "position": "MID",
+          "count": 766,
+          "pct": 76.6,
+          "points": 3,
+          "bonus": 0
+        },
+        {
+          "element": 115,
+          "name": "De Cuyper",
+          "club": "BHA",
+          "position": "DEF",
+          "count": 749,
+          "pct": 74.9,
+          "points": 2,
+          "bonus": 0
+        }
+      ],
+      "help": [
+        {
+          "element": 279,
+          "name": "Ajayi",
+          "club": "HUL",
+          "position": "DEF",
+          "count": 9,
+          "raw": 9,
+          "pct": 0.9,
+          "points": 9,
+          "bonus": 1
+        },
+        {
+          "element": 111,
+          "name": "Steele",
+          "club": "BHA",
+          "position": "GK",
+          "count": 18,
+          "raw": 18,
+          "pct": 1.8,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 449,
+          "name": "Hall",
+          "club": "NEW",
+          "position": "DEF",
+          "count": 72,
+          "raw": 72,
+          "pct": 7.2,
+          "points": 9,
+          "bonus": 1
+        },
+        {
+          "element": 379,
+          "name": "Isak",
+          "club": "LIV",
+          "position": "FWD",
+          "count": 107,
+          "raw": 107,
+          "pct": 10.7,
+          "points": 2,
+          "bonus": 0
+        },
+        {
+          "element": 8,
+          "name": "Calafiori",
+          "club": "ARS",
+          "position": "DEF",
+          "count": 191,
+          "raw": 191,
+          "pct": 19.1,
+          "points": 5,
+          "bonus": 0
+        }
+      ],
+      "hurt": [
+        {
+          "element": 124,
+          "name": "Groß",
+          "club": "BHA",
+          "position": "MID",
+          "count": 885,
+          "raw": 885,
+          "pct": 88.5,
+          "points": 10,
+          "bonus": 3
+        },
+        {
+          "element": 334,
+          "name": "Muharemović",
+          "club": "LEE",
+          "position": "DEF",
+          "count": 785,
+          "raw": 785,
+          "pct": 78.5,
+          "points": 8,
+          "bonus": 0
+        },
+        {
           "element": 112,
           "name": "Van Hecke",
           "club": "TOT",
           "position": "DEF",
           "count": 742,
+          "raw": 742,
           "pct": 74.2,
           "points": 0,
           "bonus": 0
@@ -181,6 +317,7 @@
           "club": "LEE",
           "position": "FWD",
           "count": 638,
+          "raw": 638,
           "pct": 63.8,
           "points": 2,
           "bonus": 0
@@ -191,6 +328,7 @@
           "club": "CHE",
           "position": "MID",
           "count": 524,
+          "raw": 524,
           "pct": 52.4,
           "points": 10,
           "bonus": 3
@@ -199,18 +337,45 @@
     },
     {
       "size": 5000,
-      "covered": 5000,
-      "sampled": false,
+      "covered": 1500,
+      "teams": 1500,
+      "sampled": true,
+      "weighted": true,
+      "method": "stratified-v1",
+      "seed": 20261216,
       "pending": false,
       "phase": "final",
+      "sample": {
+        "teams": 1500,
+        "of": 5000,
+        "bands": [
+          {
+            "lo": 1,
+            "hi": 1000,
+            "ranks": 1000,
+            "teams": 1000,
+            "weight": 1,
+            "full": true
+          },
+          {
+            "lo": 1001,
+            "hi": 5000,
+            "ranks": 4000,
+            "teams": 500,
+            "weight": 8,
+            "full": false
+          }
+        ]
+      },
       "captains": [
         {
           "element": 411,
           "name": "Haaland",
           "club": "MCI",
           "position": "FWD",
-          "count": 4296,
-          "pct": 85.9,
+          "count": 4303,
+          "raw": 1293,
+          "pct": 86.1,
           "points": 6,
           "bonus": 0
         },
@@ -219,8 +384,9 @@
           "name": "B.Fernandes",
           "club": "MUN",
           "position": "MID",
-          "count": 244,
-          "pct": 4.9,
+          "count": 179,
+          "raw": 67,
+          "pct": 3.6,
           "points": 3,
           "bonus": 1
         },
@@ -229,8 +395,9 @@
           "name": "N.Jackson",
           "club": "AVL",
           "position": "FWD",
-          "count": 167,
-          "pct": 3.3,
+          "count": 146,
+          "raw": 48,
+          "pct": 2.9,
           "points": 20,
           "bonus": 3
         },
@@ -239,8 +406,9 @@
           "name": "Barnes",
           "club": "NEW",
           "position": "MID",
-          "count": 104,
-          "pct": 2.1,
+          "count": 136,
+          "raw": 31,
+          "pct": 2.7,
           "points": 3,
           "bonus": 0
         },
@@ -249,8 +417,9 @@
           "name": "Wirtz",
           "club": "LIV",
           "position": "MID",
-          "count": 44,
-          "pct": 0.9,
+          "count": 57,
+          "raw": 15,
+          "pct": 1.1,
           "points": 3,
           "bonus": 0
         },
@@ -259,9 +428,72 @@
           "name": "De Cuyper",
           "club": "BHA",
           "position": "DEF",
-          "count": 41,
-          "pct": 0.8,
+          "count": 53,
+          "raw": 11,
+          "pct": 1.1,
           "points": 2,
+          "bonus": 0
+        }
+      ],
+      "eo": [
+        {
+          "element": 411,
+          "name": "Haaland",
+          "club": "MCI",
+          "position": "FWD",
+          "count": 9245,
+          "pct": 184.9,
+          "points": 6,
+          "bonus": 0
+        },
+        {
+          "element": 124,
+          "name": "Groß",
+          "club": "BHA",
+          "position": "MID",
+          "count": 4513,
+          "pct": 90.3,
+          "points": 10,
+          "bonus": 3
+        },
+        {
+          "element": 166,
+          "name": "N.Jackson",
+          "club": "AVL",
+          "position": "FWD",
+          "count": 4379,
+          "pct": 87.6,
+          "points": 20,
+          "bonus": 3
+        },
+        {
+          "element": 115,
+          "name": "De Cuyper",
+          "club": "BHA",
+          "position": "DEF",
+          "count": 3861,
+          "pct": 77.2,
+          "points": 2,
+          "bonus": 0
+        },
+        {
+          "element": 366,
+          "name": "Wirtz",
+          "club": "LIV",
+          "position": "MID",
+          "count": 3742,
+          "pct": 74.8,
+          "points": 3,
+          "bonus": 0
+        },
+        {
+          "element": 334,
+          "name": "Muharemović",
+          "club": "LEE",
+          "position": "DEF",
+          "count": 3729,
+          "pct": 74.6,
+          "points": 8,
           "bonus": 0
         }
       ],
@@ -271,8 +503,9 @@
           "name": "Ajayi",
           "club": "HUL",
           "position": "DEF",
-          "count": 67,
-          "pct": 1.3,
+          "count": 57,
+          "raw": 15,
+          "pct": 1.1,
           "points": 9,
           "bonus": 1
         },
@@ -281,7 +514,8 @@
           "name": "Steele",
           "club": "BHA",
           "position": "GK",
-          "count": 75,
+          "count": 74,
+          "raw": 25,
           "pct": 1.5,
           "points": 0,
           "bonus": 0
@@ -291,8 +525,9 @@
           "name": "Hall",
           "club": "NEW",
           "position": "DEF",
-          "count": 394,
-          "pct": 7.9,
+          "count": 352,
+          "raw": 107,
+          "pct": 7,
           "points": 9,
           "bonus": 1
         },
@@ -301,20 +536,22 @@
           "name": "Isak",
           "club": "LIV",
           "position": "FWD",
-          "count": 612,
-          "pct": 12.2,
+          "count": 803,
+          "raw": 194,
+          "pct": 16.1,
           "points": 2,
           "bonus": 0
         },
         {
-          "element": 53,
-          "name": "Manzambi",
-          "club": "AVL",
-          "position": "MID",
-          "count": 1165,
-          "pct": 23.3,
-          "points": 11,
-          "bonus": 1
+          "element": 31,
+          "name": "Konsa",
+          "club": "ARS",
+          "position": "DEF",
+          "count": 1206,
+          "raw": 366,
+          "pct": 24.1,
+          "points": 0,
+          "bonus": 0
         }
       ],
       "hurt": [
@@ -323,8 +560,9 @@
           "name": "Groß",
           "club": "BHA",
           "position": "MID",
-          "count": 4432,
-          "pct": 88.6,
+          "count": 4509,
+          "raw": 1338,
+          "pct": 90.2,
           "points": 10,
           "bonus": 3
         },
@@ -333,8 +571,9 @@
           "name": "Muharemović",
           "club": "LEE",
           "position": "DEF",
-          "count": 3714,
-          "pct": 74.3,
+          "count": 3729,
+          "raw": 1153,
+          "pct": 74.6,
           "points": 8,
           "bonus": 0
         },
@@ -343,8 +582,9 @@
           "name": "Van Hecke",
           "club": "TOT",
           "position": "DEF",
-          "count": 3554,
-          "pct": 71.1,
+          "count": 3542,
+          "raw": 1092,
+          "pct": 70.8,
           "points": 0,
           "bonus": 0
         },
@@ -353,8 +593,9 @@
           "name": "Calvert-Lewin",
           "club": "LEE",
           "position": "FWD",
-          "count": 3057,
-          "pct": 61.1,
+          "count": 2958,
+          "raw": 928,
+          "pct": 59.2,
           "points": 2,
           "bonus": 0
         },
@@ -363,8 +604,9 @@
           "name": "Rogers",
           "club": "CHE",
           "position": "MID",
-          "count": 2749,
-          "pct": 55,
+          "count": 2820,
+          "raw": 811,
+          "pct": 56.4,
           "points": 10,
           "bonus": 3
         }
@@ -372,18 +614,53 @@
     },
     {
       "size": 10000,
-      "covered": 10000,
-      "sampled": false,
+      "covered": 2000,
+      "teams": 2000,
+      "sampled": true,
+      "weighted": true,
+      "method": "stratified-v1",
+      "seed": 20261216,
       "pending": false,
       "phase": "final",
+      "sample": {
+        "teams": 2000,
+        "of": 10000,
+        "bands": [
+          {
+            "lo": 1,
+            "hi": 1000,
+            "ranks": 1000,
+            "teams": 1000,
+            "weight": 1,
+            "full": true
+          },
+          {
+            "lo": 1001,
+            "hi": 5000,
+            "ranks": 4000,
+            "teams": 500,
+            "weight": 8,
+            "full": false
+          },
+          {
+            "lo": 5001,
+            "hi": 10000,
+            "ranks": 5000,
+            "teams": 500,
+            "weight": 10,
+            "full": false
+          }
+        ]
+      },
       "captains": [
         {
           "element": 411,
           "name": "Haaland",
           "club": "MCI",
           "position": "FWD",
-          "count": 8520,
-          "pct": 85.2,
+          "count": 8513,
+          "raw": 1714,
+          "pct": 85.1,
           "points": 6,
           "bonus": 0
         },
@@ -392,8 +669,9 @@
           "name": "B.Fernandes",
           "club": "MUN",
           "position": "MID",
-          "count": 497,
-          "pct": 5,
+          "count": 479,
+          "raw": 97,
+          "pct": 4.8,
           "points": 3,
           "bonus": 1
         },
@@ -402,8 +680,9 @@
           "name": "N.Jackson",
           "club": "AVL",
           "position": "FWD",
-          "count": 355,
-          "pct": 3.5,
+          "count": 286,
+          "raw": 62,
+          "pct": 2.9,
           "points": 20,
           "bonus": 3
         },
@@ -412,8 +691,9 @@
           "name": "Barnes",
           "club": "NEW",
           "position": "MID",
-          "count": 216,
-          "pct": 2.2,
+          "count": 226,
+          "raw": 40,
+          "pct": 2.3,
           "points": 3,
           "bonus": 0
         },
@@ -422,50 +702,117 @@
           "name": "Wirtz",
           "club": "LIV",
           "position": "MID",
-          "count": 96,
-          "pct": 1,
+          "count": 137,
+          "raw": 23,
+          "pct": 1.4,
           "points": 3,
           "bonus": 0
+        },
+        {
+          "element": 223,
+          "name": "Mateta",
+          "club": "CRY",
+          "position": "FWD",
+          "count": 82,
+          "raw": 16,
+          "pct": 0.8,
+          "points": 13,
+          "bonus": 3
+        }
+      ],
+      "eo": [
+        {
+          "element": 411,
+          "name": "Haaland",
+          "club": "MCI",
+          "position": "FWD",
+          "count": 18405,
+          "pct": 184.1,
+          "points": 6,
+          "bonus": 0
+        },
+        {
+          "element": 124,
+          "name": "Groß",
+          "club": "BHA",
+          "position": "MID",
+          "count": 8913,
+          "pct": 89.1,
+          "points": 10,
+          "bonus": 3
+        },
+        {
+          "element": 166,
+          "name": "N.Jackson",
+          "club": "AVL",
+          "position": "FWD",
+          "count": 8729,
+          "pct": 87.3,
+          "points": 20,
+          "bonus": 3
         },
         {
           "element": 115,
           "name": "De Cuyper",
           "club": "BHA",
           "position": "DEF",
-          "count": 69,
-          "pct": 0.7,
+          "count": 7891,
+          "pct": 78.9,
           "points": 2,
+          "bonus": 0
+        },
+        {
+          "element": 366,
+          "name": "Wirtz",
+          "club": "LIV",
+          "position": "MID",
+          "count": 7572,
+          "pct": 75.7,
+          "points": 3,
+          "bonus": 0
+        },
+        {
+          "element": 334,
+          "name": "Muharemović",
+          "club": "LEE",
+          "position": "DEF",
+          "count": 7199,
+          "pct": 72,
+          "points": 8,
           "bonus": 0
         }
       ],
       "help": [
         {
-          "element": 279,
-          "name": "Ajayi",
-          "club": "HUL",
-          "position": "DEF",
-          "count": 164,
-          "pct": 1.6,
-          "points": 9,
-          "bonus": 1
-        },
-        {
           "element": 111,
           "name": "Steele",
           "club": "BHA",
           "position": "GK",
-          "count": 156,
-          "pct": 1.6,
+          "count": 144,
+          "raw": 32,
+          "pct": 1.4,
           "points": 0,
           "bonus": 0
+        },
+        {
+          "element": 279,
+          "name": "Ajayi",
+          "club": "HUL",
+          "position": "DEF",
+          "count": 207,
+          "raw": 30,
+          "pct": 2.1,
+          "points": 9,
+          "bonus": 1
         },
         {
           "element": 449,
           "name": "Hall",
           "club": "NEW",
           "position": "DEF",
-          "count": 842,
-          "pct": 8.4,
+          "count": 822,
+          "raw": 154,
+          "pct": 8.2,
           "points": 9,
           "bonus": 1
         },
@@ -474,8 +821,9 @@
           "name": "Isak",
           "club": "LIV",
           "position": "FWD",
-          "count": 1292,
-          "pct": 12.9,
+          "count": 1343,
+          "raw": 248,
+          "pct": 13.4,
           "points": 2,
           "bonus": 0
         },
@@ -484,8 +832,9 @@
           "name": "Manzambi",
           "club": "AVL",
           "position": "MID",
-          "count": 2325,
-          "pct": 23.3,
+          "count": 2289,
+          "raw": 480,
+          "pct": 22.9,
           "points": 11,
           "bonus": 1
         }
@@ -496,8 +845,9 @@
           "name": "Groß",
           "club": "BHA",
           "position": "MID",
-          "count": 8806,
-          "pct": 88.1,
+          "count": 8899,
+          "raw": 1777,
+          "pct": 89,
           "points": 10,
           "bonus": 3
         },
@@ -506,8 +856,9 @@
           "name": "Muharemović",
           "club": "LEE",
           "position": "DEF",
-          "count": 7226,
-          "pct": 72.3,
+          "count": 7199,
+          "raw": 1500,
+          "pct": 72,
           "points": 8,
           "bonus": 0
         },
@@ -516,8 +867,9 @@
           "name": "Van Hecke",
           "club": "TOT",
           "position": "DEF",
-          "count": 6928,
-          "pct": 69.3,
+          "count": 6952,
+          "raw": 1433,
+          "pct": 69.5,
           "points": 0,
           "bonus": 0
         },
@@ -526,8 +878,9 @@
           "name": "Calvert-Lewin",
           "club": "LEE",
           "position": "FWD",
-          "count": 5947,
-          "pct": 59.5,
+          "count": 6018,
+          "raw": 1234,
+          "pct": 60.2,
           "points": 2,
           "bonus": 0
         },
@@ -536,7 +889,8 @@
           "name": "Rogers",
           "club": "CHE",
           "position": "MID",
-          "count": 5451,
+          "count": 5450,
+          "raw": 1074,
           "pct": 54.5,
           "points": 10,
           "bonus": 3
@@ -545,18 +899,61 @@
     },
     {
       "size": 100000,
-      "covered": 1000,
+      "covered": 3000,
+      "teams": 3000,
       "sampled": true,
+      "weighted": true,
+      "method": "stratified-v1",
+      "seed": 20261216,
       "pending": false,
       "phase": "final",
+      "sample": {
+        "teams": 3000,
+        "of": 100000,
+        "bands": [
+          {
+            "lo": 1,
+            "hi": 1000,
+            "ranks": 1000,
+            "teams": 1000,
+            "weight": 1,
+            "full": true
+          },
+          {
+            "lo": 1001,
+            "hi": 5000,
+            "ranks": 4000,
+            "teams": 500,
+            "weight": 8,
+            "full": false
+          },
+          {
+            "lo": 5001,
+            "hi": 10000,
+            "ranks": 5000,
+            "teams": 500,
+            "weight": 10,
+            "full": false
+          },
+          {
+            "lo": 10001,
+            "hi": 100000,
+            "ranks": 90000,
+            "teams": 1000,
+            "weight": 90,
+            "full": false
+          }
+        ]
+      },
       "captains": [
         {
           "element": 411,
           "name": "Haaland",
           "club": "MCI",
           "position": "FWD",
-          "count": 808,
-          "pct": 80.8,
+          "count": 79883,
+          "raw": 2507,
+          "pct": 79.9,
           "points": 6,
           "bonus": 0
         },
@@ -565,8 +962,9 @@
           "name": "B.Fernandes",
           "club": "MUN",
           "position": "MID",
-          "count": 61,
-          "pct": 6.1,
+          "count": 6419,
+          "raw": 163,
+          "pct": 6.4,
           "points": 3,
           "bonus": 1
         },
@@ -575,8 +973,9 @@
           "name": "N.Jackson",
           "club": "AVL",
           "position": "FWD",
-          "count": 39,
-          "pct": 3.9,
+          "count": 4246,
+          "raw": 106,
+          "pct": 4.2,
           "points": 20,
           "bonus": 3
         },
@@ -585,8 +984,9 @@
           "name": "Barnes",
           "club": "NEW",
           "position": "MID",
-          "count": 36,
-          "pct": 3.6,
+          "count": 2746,
+          "raw": 68,
+          "pct": 2.7,
           "points": 3,
           "bonus": 0
         },
@@ -595,191 +995,82 @@
           "name": "Wirtz",
           "club": "LIV",
           "position": "MID",
-          "count": 16,
-          "pct": 1.6,
+          "count": 2657,
+          "raw": 51,
+          "pct": 2.7,
           "points": 3,
           "bonus": 0
-        },
-        {
-          "element": 480,
-          "name": "Gibbs-White",
-          "club": "NFO",
-          "position": "MID",
-          "count": 9,
-          "pct": 0.9,
-          "points": 2,
-          "bonus": 0
-        }
-      ],
-      "help": [
-        {
-          "element": 111,
-          "name": "Steele",
-          "club": "BHA",
-          "position": "GK",
-          "count": 16,
-          "pct": 1.6,
-          "points": 0,
-          "bonus": 0
-        },
-        {
-          "element": 279,
-          "name": "Ajayi",
-          "club": "HUL",
-          "position": "DEF",
-          "count": 24,
-          "pct": 2.4,
-          "points": 9,
-          "bonus": 1
-        },
-        {
-          "element": 449,
-          "name": "Hall",
-          "club": "NEW",
-          "position": "DEF",
-          "count": 108,
-          "pct": 10.8,
-          "points": 9,
-          "bonus": 1
         },
         {
           "element": 379,
           "name": "Isak",
           "club": "LIV",
           "position": "FWD",
-          "count": 178,
-          "pct": 17.8,
+          "count": 1008,
+          "raw": 15,
+          "pct": 1,
           "points": 2,
           "bonus": 0
-        },
-        {
-          "element": 53,
-          "name": "Manzambi",
-          "club": "AVL",
-          "position": "MID",
-          "count": 204,
-          "pct": 20.4,
-          "points": 11,
-          "bonus": 1
         }
       ],
-      "hurt": [
+      "eo": [
+        {
+          "element": 411,
+          "name": "Haaland",
+          "club": "MCI",
+          "position": "FWD",
+          "count": 177885,
+          "pct": 177.9,
+          "points": 6,
+          "bonus": 0
+        },
         {
           "element": 124,
           "name": "Groß",
           "club": "BHA",
           "position": "MID",
-          "count": 843,
-          "pct": 84.3,
+          "count": 86493,
+          "pct": 86.5,
           "points": 10,
           "bonus": 3
-        },
-        {
-          "element": 334,
-          "name": "Muharemović",
-          "club": "LEE",
-          "position": "DEF",
-          "count": 644,
-          "pct": 64.4,
-          "points": 8,
-          "bonus": 0
-        },
-        {
-          "element": 112,
-          "name": "Van Hecke",
-          "club": "TOT",
-          "position": "DEF",
-          "count": 622,
-          "pct": 62.2,
-          "points": 0,
-          "bonus": 0
-        },
-        {
-          "element": 346,
-          "name": "Calvert-Lewin",
-          "club": "LEE",
-          "position": "FWD",
-          "count": 519,
-          "pct": 51.9,
-          "points": 2,
-          "bonus": 0
-        },
-        {
-          "element": 40,
-          "name": "Rogers",
-          "club": "CHE",
-          "position": "MID",
-          "count": 509,
-          "pct": 50.9,
-          "points": 10,
-          "bonus": 3
-        }
-      ]
-    },
-    {
-      "size": 500000,
-      "covered": 5000,
-      "sampled": true,
-      "pending": false,
-      "phase": "final",
-      "captains": [
-        {
-          "element": 411,
-          "name": "Haaland",
-          "club": "MCI",
-          "position": "FWD",
-          "count": 3734,
-          "pct": 74.7,
-          "points": 6,
-          "bonus": 0
-        },
-        {
-          "element": 426,
-          "name": "B.Fernandes",
-          "club": "MUN",
-          "position": "MID",
-          "count": 314,
-          "pct": 6.3,
-          "points": 3,
-          "bonus": 1
-        },
-        {
-          "element": 453,
-          "name": "Barnes",
-          "club": "NEW",
-          "position": "MID",
-          "count": 234,
-          "pct": 4.7,
-          "points": 3,
-          "bonus": 0
         },
         {
           "element": 166,
           "name": "N.Jackson",
           "club": "AVL",
           "position": "FWD",
-          "count": 228,
-          "pct": 4.6,
+          "count": 84779,
+          "pct": 84.8,
           "points": 20,
           "bonus": 3
+        },
+        {
+          "element": 115,
+          "name": "De Cuyper",
+          "club": "BHA",
+          "position": "DEF",
+          "count": 83131,
+          "pct": 83.1,
+          "points": 2,
+          "bonus": 0
         },
         {
           "element": 366,
           "name": "Wirtz",
           "club": "LIV",
           "position": "MID",
-          "count": 146,
-          "pct": 2.9,
+          "count": 77862,
+          "pct": 77.9,
           "points": 3,
           "bonus": 0
         },
         {
-          "element": 379,
-          "name": "Isak",
-          "club": "LIV",
-          "position": "FWD",
-          "count": 60,
-          "pct": 1.2,
+          "element": 68,
+          "name": "Tavernier",
+          "club": "BOU",
+          "position": "MID",
+          "count": 66454,
+          "pct": 66.5,
           "points": 2,
           "bonus": 0
         }
@@ -790,7 +1081,8 @@
           "name": "Steele",
           "club": "BHA",
           "position": "GK",
-          "count": 86,
+          "count": 1674,
+          "raw": 49,
           "pct": 1.7,
           "points": 0,
           "bonus": 0
@@ -800,8 +1092,9 @@
           "name": "Ajayi",
           "club": "HUL",
           "position": "DEF",
-          "count": 217,
-          "pct": 4.3,
+          "count": 3087,
+          "raw": 62,
+          "pct": 3.1,
           "points": 9,
           "bonus": 1
         },
@@ -810,8 +1103,9 @@
           "name": "Hall",
           "club": "NEW",
           "position": "DEF",
-          "count": 812,
-          "pct": 16.2,
+          "count": 13062,
+          "raw": 290,
+          "pct": 13.1,
           "points": 9,
           "bonus": 1
         },
@@ -820,8 +1114,9 @@
           "name": "Isak",
           "club": "LIV",
           "position": "FWD",
-          "count": 1059,
-          "pct": 21.2,
+          "count": 18713,
+          "raw": 441,
+          "pct": 18.7,
           "points": 2,
           "bonus": 0
         },
@@ -830,8 +1125,9 @@
           "name": "Manzambi",
           "club": "AVL",
           "position": "MID",
-          "count": 1067,
-          "pct": 21.3,
+          "count": 23799,
+          "raw": 719,
+          "pct": 23.8,
           "points": 11,
           "bonus": 1
         }
@@ -842,8 +1138,9 @@
           "name": "Groß",
           "club": "BHA",
           "position": "MID",
-          "count": 4020,
-          "pct": 80.4,
+          "count": 86029,
+          "raw": 2634,
+          "pct": 86,
           "points": 10,
           "bonus": 3
         },
@@ -852,28 +1149,20 @@
           "name": "Van Hecke",
           "club": "TOT",
           "position": "DEF",
-          "count": 2878,
-          "pct": 57.6,
+          "count": 66172,
+          "raw": 2091,
+          "pct": 66.2,
           "points": 0,
           "bonus": 0
-        },
-        {
-          "element": 40,
-          "name": "Rogers",
-          "club": "CHE",
-          "position": "MID",
-          "count": 2430,
-          "pct": 48.6,
-          "points": 10,
-          "bonus": 3
         },
         {
           "element": 334,
           "name": "Muharemović",
           "club": "LEE",
           "position": "DEF",
-          "count": 2422,
-          "pct": 48.4,
+          "count": 59669,
+          "raw": 2083,
+          "pct": 59.7,
           "points": 8,
           "bonus": 0
         },
@@ -882,28 +1171,102 @@
           "name": "Calvert-Lewin",
           "club": "LEE",
           "position": "FWD",
-          "count": 2230,
-          "pct": 44.6,
+          "count": 51378,
+          "raw": 1738,
+          "pct": 51.4,
           "points": 2,
+          "bonus": 0
+        },
+        {
+          "element": 496,
+          "name": "Kinsky",
+          "club": "TOT",
+          "position": "GK",
+          "count": 49802,
+          "raw": 1485,
+          "pct": 49.8,
+          "points": 0,
           "bonus": 0
         }
       ]
     },
     {
-      "size": 1000000,
-      "covered": 10000,
+      "size": 500000,
+      "covered": 3500,
+      "teams": 3500,
       "sampled": true,
+      "weighted": true,
+      "method": "stratified-v1",
+      "seed": 20261216,
       "pending": false,
       "phase": "final",
+      "sample": {
+        "teams": 3500,
+        "of": 500000,
+        "bands": [
+          {
+            "lo": 1,
+            "hi": 1000,
+            "ranks": 1000,
+            "teams": 1000,
+            "weight": 1,
+            "full": true
+          },
+          {
+            "lo": 1001,
+            "hi": 5000,
+            "ranks": 4000,
+            "teams": 500,
+            "weight": 8,
+            "full": false
+          },
+          {
+            "lo": 5001,
+            "hi": 10000,
+            "ranks": 5000,
+            "teams": 500,
+            "weight": 10,
+            "full": false
+          },
+          {
+            "lo": 10001,
+            "hi": 100000,
+            "ranks": 90000,
+            "teams": 1000,
+            "weight": 90,
+            "full": false
+          },
+          {
+            "lo": 100001,
+            "hi": 500000,
+            "ranks": 400000,
+            "teams": 500,
+            "weight": 800,
+            "full": false
+          }
+        ]
+      },
       "captains": [
         {
           "element": 411,
           "name": "Haaland",
           "club": "MCI",
           "position": "FWD",
-          "count": 7072,
-          "pct": 70.7,
+          "count": 372683,
+          "raw": 2873,
+          "pct": 74.5,
           "points": 6,
+          "bonus": 0
+        },
+        {
+          "element": 453,
+          "name": "Barnes",
+          "club": "NEW",
+          "position": "MID",
+          "count": 28346,
+          "raw": 100,
+          "pct": 5.7,
+          "points": 3,
           "bonus": 0
         },
         {
@@ -911,8 +1274,9 @@
           "name": "B.Fernandes",
           "club": "MUN",
           "position": "MID",
-          "count": 609,
-          "pct": 6.1,
+          "count": 27219,
+          "raw": 189,
+          "pct": 5.4,
           "points": 3,
           "bonus": 1
         },
@@ -921,8 +1285,624 @@
           "name": "N.Jackson",
           "club": "AVL",
           "position": "FWD",
-          "count": 535,
+          "count": 22646,
+          "raw": 129,
+          "pct": 4.5,
+          "points": 20,
+          "bonus": 3
+        },
+        {
+          "element": 366,
+          "name": "Wirtz",
+          "club": "LIV",
+          "position": "MID",
+          "count": 14657,
+          "raw": 66,
+          "pct": 2.9,
+          "points": 3,
+          "bonus": 0
+        },
+        {
+          "element": 480,
+          "name": "Gibbs-White",
+          "club": "NFO",
+          "position": "MID",
+          "count": 6707,
+          "raw": 18,
+          "pct": 1.3,
+          "points": 2,
+          "bonus": 0
+        }
+      ],
+      "eo": [
+        {
+          "element": 411,
+          "name": "Haaland",
+          "club": "MCI",
+          "position": "FWD",
+          "count": 858685,
+          "pct": 171.7,
+          "points": 6,
+          "bonus": 0
+        },
+        {
+          "element": 115,
+          "name": "De Cuyper",
+          "club": "BHA",
+          "position": "DEF",
+          "count": 407131,
+          "pct": 81.4,
+          "points": 2,
+          "bonus": 0
+        },
+        {
+          "element": 124,
+          "name": "Groß",
+          "club": "BHA",
+          "position": "MID",
+          "count": 393693,
+          "pct": 78.7,
+          "points": 10,
+          "bonus": 3
+        },
+        {
+          "element": 166,
+          "name": "N.Jackson",
+          "club": "AVL",
+          "position": "FWD",
+          "count": 387979,
+          "pct": 77.6,
+          "points": 20,
+          "bonus": 3
+        },
+        {
+          "element": 366,
+          "name": "Wirtz",
+          "club": "LIV",
+          "position": "MID",
+          "count": 377062,
+          "pct": 75.4,
+          "points": 3,
+          "bonus": 0
+        },
+        {
+          "element": 68,
+          "name": "Tavernier",
+          "club": "BOU",
+          "position": "MID",
+          "count": 317654,
+          "pct": 63.5,
+          "points": 2,
+          "bonus": 0
+        }
+      ],
+      "help": [
+        {
+          "element": 111,
+          "name": "Steele",
+          "club": "BHA",
+          "position": "GK",
+          "count": 12074,
+          "raw": 62,
+          "pct": 2.4,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 279,
+          "name": "Ajayi",
+          "club": "HUL",
+          "position": "DEF",
+          "count": 18287,
+          "raw": 81,
+          "pct": 3.7,
+          "points": 9,
+          "bonus": 1
+        },
+        {
+          "element": 449,
+          "name": "Hall",
+          "club": "NEW",
+          "position": "DEF",
+          "count": 81862,
+          "raw": 376,
+          "pct": 16.4,
+          "points": 9,
+          "bonus": 1
+        },
+        {
+          "element": 379,
+          "name": "Isak",
+          "club": "LIV",
+          "position": "FWD",
+          "count": 107513,
+          "raw": 552,
+          "pct": 21.5,
+          "points": 2,
+          "bonus": 0
+        },
+        {
+          "element": 53,
+          "name": "Manzambi",
+          "club": "AVL",
+          "position": "MID",
+          "count": 110999,
+          "raw": 828,
+          "pct": 22.2,
+          "points": 11,
+          "bonus": 1
+        }
+      ],
+      "hurt": [
+        {
+          "element": 124,
+          "name": "Groß",
+          "club": "BHA",
+          "position": "MID",
+          "count": 392429,
+          "raw": 3017,
+          "pct": 78.5,
+          "points": 10,
+          "bonus": 3
+        },
+        {
+          "element": 112,
+          "name": "Van Hecke",
+          "club": "TOT",
+          "position": "DEF",
+          "count": 288572,
+          "raw": 2369,
+          "pct": 57.7,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 40,
+          "name": "Rogers",
+          "club": "CHE",
+          "position": "MID",
+          "count": 251330,
+          "raw": 1818,
+          "pct": 50.3,
+          "points": 10,
+          "bonus": 3
+        },
+        {
+          "element": 334,
+          "name": "Muharemović",
+          "club": "LEE",
+          "position": "DEF",
+          "count": 239669,
+          "raw": 2308,
+          "pct": 47.9,
+          "points": 8,
+          "bonus": 0
+        },
+        {
+          "element": 346,
+          "name": "Calvert-Lewin",
+          "club": "LEE",
+          "position": "FWD",
+          "count": 208978,
+          "raw": 1935,
+          "pct": 41.8,
+          "points": 2,
+          "bonus": 0
+        }
+      ]
+    },
+    {
+      "size": 1000000,
+      "covered": 4000,
+      "teams": 4000,
+      "sampled": true,
+      "weighted": true,
+      "method": "stratified-v1",
+      "seed": 20261216,
+      "pending": false,
+      "phase": "final",
+      "sample": {
+        "teams": 4000,
+        "of": 1000000,
+        "bands": [
+          {
+            "lo": 1,
+            "hi": 1000,
+            "ranks": 1000,
+            "teams": 1000,
+            "weight": 1,
+            "full": true
+          },
+          {
+            "lo": 1001,
+            "hi": 5000,
+            "ranks": 4000,
+            "teams": 500,
+            "weight": 8,
+            "full": false
+          },
+          {
+            "lo": 5001,
+            "hi": 10000,
+            "ranks": 5000,
+            "teams": 500,
+            "weight": 10,
+            "full": false
+          },
+          {
+            "lo": 10001,
+            "hi": 100000,
+            "ranks": 90000,
+            "teams": 1000,
+            "weight": 90,
+            "full": false
+          },
+          {
+            "lo": 100001,
+            "hi": 500000,
+            "ranks": 400000,
+            "teams": 500,
+            "weight": 800,
+            "full": false
+          },
+          {
+            "lo": 500001,
+            "hi": 1000000,
+            "ranks": 500000,
+            "teams": 500,
+            "weight": 1000,
+            "full": false
+          }
+        ]
+      },
+      "captains": [
+        {
+          "element": 411,
+          "name": "Haaland",
+          "club": "MCI",
+          "position": "FWD",
+          "count": 716683,
+          "raw": 3217,
+          "pct": 71.7,
+          "points": 6,
+          "bonus": 0
+        },
+        {
+          "element": 426,
+          "name": "B.Fernandes",
+          "club": "MUN",
+          "position": "MID",
+          "count": 66219,
+          "raw": 228,
+          "pct": 6.6,
+          "points": 3,
+          "bonus": 1
+        },
+        {
+          "element": 453,
+          "name": "Barnes",
+          "club": "NEW",
+          "position": "MID",
+          "count": 55346,
+          "raw": 127,
+          "pct": 5.5,
+          "points": 3,
+          "bonus": 0
+        },
+        {
+          "element": 166,
+          "name": "N.Jackson",
+          "club": "AVL",
+          "position": "FWD",
+          "count": 49646,
+          "raw": 156,
+          "pct": 5,
+          "points": 20,
+          "bonus": 3
+        },
+        {
+          "element": 366,
+          "name": "Wirtz",
+          "club": "LIV",
+          "position": "MID",
+          "count": 37657,
+          "raw": 89,
+          "pct": 3.8,
+          "points": 3,
+          "bonus": 0
+        },
+        {
+          "element": 379,
+          "name": "Isak",
+          "club": "LIV",
+          "position": "FWD",
+          "count": 17608,
+          "raw": 33,
+          "pct": 1.8,
+          "points": 2,
+          "bonus": 0
+        }
+      ],
+      "eo": [
+        {
+          "element": 411,
+          "name": "Haaland",
+          "club": "MCI",
+          "position": "FWD",
+          "count": 1683685,
+          "pct": 168.4,
+          "points": 6,
+          "bonus": 0
+        },
+        {
+          "element": 115,
+          "name": "De Cuyper",
+          "club": "BHA",
+          "position": "DEF",
+          "count": 803131,
+          "pct": 80.3,
+          "points": 2,
+          "bonus": 0
+        },
+        {
+          "element": 124,
+          "name": "Groß",
+          "club": "BHA",
+          "position": "MID",
+          "count": 751693,
+          "pct": 75.2,
+          "points": 10,
+          "bonus": 3
+        },
+        {
+          "element": 366,
+          "name": "Wirtz",
+          "club": "LIV",
+          "position": "MID",
+          "count": 739062,
+          "pct": 73.9,
+          "points": 3,
+          "bonus": 0
+        },
+        {
+          "element": 166,
+          "name": "N.Jackson",
+          "club": "AVL",
+          "position": "FWD",
+          "count": 728979,
+          "pct": 72.9,
+          "points": 20,
+          "bonus": 3
+        },
+        {
+          "element": 68,
+          "name": "Tavernier",
+          "club": "BOU",
+          "position": "MID",
+          "count": 607654,
+          "pct": 60.8,
+          "points": 2,
+          "bonus": 0
+        }
+      ],
+      "help": [
+        {
+          "element": 111,
+          "name": "Steele",
+          "club": "BHA",
+          "position": "GK",
+          "count": 26074,
+          "raw": 76,
+          "pct": 2.6,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 279,
+          "name": "Ajayi",
+          "club": "HUL",
+          "position": "DEF",
+          "count": 53287,
+          "raw": 116,
           "pct": 5.3,
+          "points": 9,
+          "bonus": 1
+        },
+        {
+          "element": 449,
+          "name": "Hall",
+          "club": "NEW",
+          "position": "DEF",
+          "count": 193862,
+          "raw": 488,
+          "pct": 19.4,
+          "points": 9,
+          "bonus": 1
+        },
+        {
+          "element": 53,
+          "name": "Manzambi",
+          "club": "AVL",
+          "position": "MID",
+          "count": 213999,
+          "raw": 931,
+          "pct": 21.4,
+          "points": 11,
+          "bonus": 1
+        },
+        {
+          "element": 379,
+          "name": "Isak",
+          "club": "LIV",
+          "position": "FWD",
+          "count": 242513,
+          "raw": 687,
+          "pct": 24.3,
+          "points": 2,
+          "bonus": 0
+        }
+      ],
+      "hurt": [
+        {
+          "element": 124,
+          "name": "Groß",
+          "club": "BHA",
+          "position": "MID",
+          "count": 749429,
+          "raw": 3374,
+          "pct": 74.9,
+          "points": 10,
+          "bonus": 3
+        },
+        {
+          "element": 112,
+          "name": "Van Hecke",
+          "club": "TOT",
+          "position": "DEF",
+          "count": 509572,
+          "raw": 2590,
+          "pct": 51,
+          "points": 0,
+          "bonus": 0
+        },
+        {
+          "element": 40,
+          "name": "Rogers",
+          "club": "CHE",
+          "position": "MID",
+          "count": 507330,
+          "raw": 2074,
+          "pct": 50.7,
+          "points": 10,
+          "bonus": 3
+        },
+        {
+          "element": 1,
+          "name": "Raya",
+          "club": "ARS",
+          "position": "GK",
+          "count": 414846,
+          "raw": 1660,
+          "pct": 41.5,
+          "points": 2,
+          "bonus": 0
+        },
+        {
+          "element": 334,
+          "name": "Muharemović",
+          "club": "LEE",
+          "position": "DEF",
+          "count": 397669,
+          "raw": 2466,
+          "pct": 39.8,
+          "points": 8,
+          "bonus": 0
+        }
+      ]
+    },
+    {
+      "size": 2000000,
+      "covered": 4500,
+      "teams": 4500,
+      "sampled": true,
+      "weighted": true,
+      "method": "stratified-v1",
+      "seed": 20261216,
+      "pending": false,
+      "phase": "final",
+      "sample": {
+        "teams": 4500,
+        "of": 2000000,
+        "bands": [
+          {
+            "lo": 1,
+            "hi": 1000,
+            "ranks": 1000,
+            "teams": 1000,
+            "weight": 1,
+            "full": true
+          },
+          {
+            "lo": 1001,
+            "hi": 5000,
+            "ranks": 4000,
+            "teams": 500,
+            "weight": 8,
+            "full": false
+          },
+          {
+            "lo": 5001,
+            "hi": 10000,
+            "ranks": 5000,
+            "teams": 500,
+            "weight": 10,
+            "full": false
+          },
+          {
+            "lo": 10001,
+            "hi": 100000,
+            "ranks": 90000,
+            "teams": 1000,
+            "weight": 90,
+            "full": false
+          },
+          {
+            "lo": 100001,
+            "hi": 500000,
+            "ranks": 400000,
+            "teams": 500,
+            "weight": 800,
+            "full": false
+          },
+          {
+            "lo": 500001,
+            "hi": 1000000,
+            "ranks": 500000,
+            "teams": 500,
+            "weight": 1000,
+            "full": false
+          },
+          {
+            "lo": 1000001,
+            "hi": 2000000,
+            "ranks": 1000000,
+            "teams": 500,
+            "weight": 2000,
+            "full": false
+          }
+        ]
+      },
+      "captains": [
+        {
+          "element": 411,
+          "name": "Haaland",
+          "club": "MCI",
+          "position": "FWD",
+          "count": 1404683,
+          "raw": 3561,
+          "pct": 70.2,
+          "points": 6,
+          "bonus": 0
+        },
+        {
+          "element": 426,
+          "name": "B.Fernandes",
+          "club": "MUN",
+          "position": "MID",
+          "count": 112219,
+          "raw": 251,
+          "pct": 5.6,
+          "points": 3,
+          "bonus": 1
+        },
+        {
+          "element": 166,
+          "name": "N.Jackson",
+          "club": "AVL",
+          "position": "FWD",
+          "count": 111646,
+          "raw": 187,
+          "pct": 5.6,
           "points": 20,
           "bonus": 3
         },
@@ -931,8 +1911,9 @@
           "name": "Barnes",
           "club": "NEW",
           "position": "MID",
-          "count": 516,
-          "pct": 5.2,
+          "count": 105346,
+          "raw": 152,
+          "pct": 5.3,
           "points": 3,
           "bonus": 0
         },
@@ -941,7 +1922,8 @@
           "name": "Wirtz",
           "club": "LIV",
           "position": "MID",
-          "count": 392,
+          "count": 77657,
+          "raw": 109,
           "pct": 3.9,
           "points": 3,
           "bonus": 0
@@ -951,132 +1933,52 @@
           "name": "Isak",
           "club": "LIV",
           "position": "FWD",
-          "count": 186,
-          "pct": 1.9,
+          "count": 49608,
+          "raw": 49,
+          "pct": 2.5,
           "points": 2,
           "bonus": 0
         }
       ],
-      "help": [
-        {
-          "element": 111,
-          "name": "Steele",
-          "club": "BHA",
-          "position": "GK",
-          "count": 187,
-          "pct": 1.9,
-          "points": 0,
-          "bonus": 0
-        },
-        {
-          "element": 279,
-          "name": "Ajayi",
-          "club": "HUL",
-          "position": "DEF",
-          "count": 556,
-          "pct": 5.6,
-          "points": 9,
-          "bonus": 1
-        },
-        {
-          "element": 449,
-          "name": "Hall",
-          "club": "NEW",
-          "position": "DEF",
-          "count": 1849,
-          "pct": 18.5,
-          "points": 9,
-          "bonus": 1
-        },
-        {
-          "element": 53,
-          "name": "Manzambi",
-          "club": "AVL",
-          "position": "MID",
-          "count": 2036,
-          "pct": 20.4,
-          "points": 11,
-          "bonus": 1
-        },
-        {
-          "element": 379,
-          "name": "Isak",
-          "club": "LIV",
-          "position": "FWD",
-          "count": 2360,
-          "pct": 23.6,
-          "points": 2,
-          "bonus": 0
-        }
-      ],
-      "hurt": [
-        {
-          "element": 124,
-          "name": "Groß",
-          "club": "BHA",
-          "position": "MID",
-          "count": 7799,
-          "pct": 78,
-          "points": 10,
-          "bonus": 3
-        },
-        {
-          "element": 112,
-          "name": "Van Hecke",
-          "club": "TOT",
-          "position": "DEF",
-          "count": 5239,
-          "pct": 52.4,
-          "points": 0,
-          "bonus": 0
-        },
-        {
-          "element": 40,
-          "name": "Rogers",
-          "club": "CHE",
-          "position": "MID",
-          "count": 4777,
-          "pct": 47.8,
-          "points": 10,
-          "bonus": 3
-        },
-        {
-          "element": 346,
-          "name": "Calvert-Lewin",
-          "club": "LEE",
-          "position": "FWD",
-          "count": 4099,
-          "pct": 41,
-          "points": 2,
-          "bonus": 0
-        },
-        {
-          "element": 334,
-          "name": "Muharemović",
-          "club": "LEE",
-          "position": "DEF",
-          "count": 4073,
-          "pct": 40.7,
-          "points": 8,
-          "bonus": 0
-        }
-      ]
-    },
-    {
-      "size": 2000000,
-      "covered": 20000,
-      "sampled": true,
-      "pending": false,
-      "phase": "final",
-      "captains": [
+      "eo": [
         {
           "element": 411,
           "name": "Haaland",
           "club": "MCI",
           "position": "FWD",
-          "count": 13600,
-          "pct": 68,
+          "count": 3333685,
+          "pct": 166.7,
           "points": 6,
+          "bonus": 0
+        },
+        {
+          "element": 115,
+          "name": "De Cuyper",
+          "club": "BHA",
+          "position": "DEF",
+          "count": 1555131,
+          "pct": 77.8,
+          "points": 2,
+          "bonus": 0
+        },
+        {
+          "element": 124,
+          "name": "Groß",
+          "club": "BHA",
+          "position": "MID",
+          "count": 1483693,
+          "pct": 74.2,
+          "points": 10,
+          "bonus": 3
+        },
+        {
+          "element": 366,
+          "name": "Wirtz",
+          "club": "LIV",
+          "position": "MID",
+          "count": 1363062,
+          "pct": 68.2,
+          "points": 3,
           "bonus": 0
         },
         {
@@ -1084,48 +1986,18 @@
           "name": "N.Jackson",
           "club": "AVL",
           "position": "FWD",
-          "count": 1105,
-          "pct": 5.5,
+          "count": 1342979,
+          "pct": 67.1,
           "points": 20,
           "bonus": 3
         },
         {
-          "element": 453,
-          "name": "Barnes",
-          "club": "NEW",
+          "element": 68,
+          "name": "Tavernier",
+          "club": "BOU",
           "position": "MID",
-          "count": 1097,
-          "pct": 5.5,
-          "points": 3,
-          "bonus": 0
-        },
-        {
-          "element": 426,
-          "name": "B.Fernandes",
-          "club": "MUN",
-          "position": "MID",
-          "count": 1083,
-          "pct": 5.4,
-          "points": 3,
-          "bonus": 1
-        },
-        {
-          "element": 366,
-          "name": "Wirtz",
-          "club": "LIV",
-          "position": "MID",
-          "count": 912,
-          "pct": 4.6,
-          "points": 3,
-          "bonus": 0
-        },
-        {
-          "element": 379,
-          "name": "Isak",
-          "club": "LIV",
-          "position": "FWD",
-          "count": 539,
-          "pct": 2.7,
+          "count": 1151654,
+          "pct": 57.6,
           "points": 2,
           "bonus": 0
         }
@@ -1136,8 +2008,9 @@
           "name": "Steele",
           "club": "BHA",
           "position": "GK",
-          "count": 428,
-          "pct": 2.1,
+          "count": 60074,
+          "raw": 93,
+          "pct": 3,
           "points": 0,
           "bonus": 0
         },
@@ -1146,8 +2019,20 @@
           "name": "Ajayi",
           "club": "HUL",
           "position": "DEF",
-          "count": 1538,
-          "pct": 7.7,
+          "count": 151287,
+          "raw": 165,
+          "pct": 7.6,
+          "points": 9,
+          "bonus": 1
+        },
+        {
+          "element": 449,
+          "name": "Hall",
+          "club": "NEW",
+          "position": "DEF",
+          "count": 389862,
+          "raw": 586,
+          "pct": 19.5,
           "points": 9,
           "bonus": 1
         },
@@ -1156,19 +2041,10 @@
           "name": "Manzambi",
           "club": "AVL",
           "position": "MID",
-          "count": 3755,
-          "pct": 18.8,
+          "count": 405999,
+          "raw": 1027,
+          "pct": 20.3,
           "points": 11,
-          "bonus": 1
-        },
-        {
-          "element": 449,
-          "name": "Hall",
-          "club": "NEW",
-          "position": "DEF",
-          "count": 4020,
-          "pct": 20.1,
-          "points": 9,
           "bonus": 1
         },
         {
@@ -1176,8 +2052,9 @@
           "name": "Isak",
           "club": "LIV",
           "position": "FWD",
-          "count": 5351,
-          "pct": 26.8,
+          "count": 552513,
+          "raw": 842,
+          "pct": 27.6,
           "points": 2,
           "bonus": 0
         }
@@ -1188,18 +2065,9 @@
           "name": "Groß",
           "club": "BHA",
           "position": "MID",
-          "count": 15025,
-          "pct": 75.1,
-          "points": 10,
-          "bonus": 3
-        },
-        {
-          "element": 40,
-          "name": "Rogers",
-          "club": "CHE",
-          "position": "MID",
-          "count": 9476,
-          "pct": 47.4,
+          "count": 1471429,
+          "raw": 3735,
+          "pct": 73.6,
           "points": 10,
           "bonus": 3
         },
@@ -1208,28 +2076,42 @@
           "name": "Van Hecke",
           "club": "TOT",
           "position": "DEF",
-          "count": 9287,
-          "pct": 46.4,
+          "count": 931572,
+          "raw": 2801,
+          "pct": 46.6,
           "points": 0,
           "bonus": 0
+        },
+        {
+          "element": 40,
+          "name": "Rogers",
+          "club": "CHE",
+          "position": "MID",
+          "count": 921330,
+          "raw": 2281,
+          "pct": 46.1,
+          "points": 10,
+          "bonus": 3
         },
         {
           "element": 1,
           "name": "Raya",
           "club": "ARS",
           "position": "GK",
-          "count": 7932,
-          "pct": 39.7,
+          "count": 792846,
+          "raw": 1849,
+          "pct": 39.6,
           "points": 2,
           "bonus": 0
         },
         {
-          "element": 79,
-          "name": "Evanilson",
-          "club": "BOU",
+          "element": 346,
+          "name": "Calvert-Lewin",
+          "club": "LEE",
           "position": "FWD",
-          "count": 7757,
-          "pct": 38.8,
+          "count": 747978,
+          "raw": 2295,
+          "pct": 37.4,
           "points": 2,
           "bonus": 0
         }

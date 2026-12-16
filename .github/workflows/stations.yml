@@ -54,7 +54,9 @@ jobs:
           echo "roshn=$r" >> "$GITHUB_OUTPUT"
           echo "EPL $e, ROSHN $r"
       # One command per league now: every station comes out of the same read, so
-      # there is no ladder of separate dispatches to keep in step.
+      # there is no ladder of separate dispatches to keep in step. Each league's
+      # output is also kept in a log file, because the pending-station alert at
+      # the end reads the counter's own "is pending this run" lines from it.
       - name: EPL stations
         id: epl
         if: (github.event_name == 'schedule' && steps.gate.outputs.epl != 'skip') || (github.event_name == 'workflow_dispatch' && (inputs.league == 'EPL' || inputs.league == 'BOTH'))
@@ -64,9 +66,9 @@ jobs:
           FORCE=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then FORCE="--force"; fi
           if [ -n "${{ inputs.station }}" ] && [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            node "$S" --league EPL --only "${{ inputs.station }}" --force --out stations/EPL.json
+            node "$S" --league EPL --only "${{ inputs.station }}" --force --out stations/EPL.json 2>&1 | tee -a "$RUNNER_TEMP/crawl.log"
           else
-            node "$S" --league EPL $FORCE --out stations/EPL.json
+            node "$S" --league EPL $FORCE --out stations/EPL.json 2>&1 | tee -a "$RUNNER_TEMP/crawl.log"
           fi
       - name: ROSHN stations
         id: roshn
@@ -77,9 +79,9 @@ jobs:
           FORCE=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then FORCE="--force"; fi
           if [ -n "${{ inputs.station }}" ] && [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            node "$S" --league ROSHN --only "${{ inputs.station }}" --force --out stations/ROSHN.json
+            node "$S" --league ROSHN --only "${{ inputs.station }}" --force --out stations/ROSHN.json 2>&1 | tee -a "$RUNNER_TEMP/crawl.log"
           else
-            node "$S" --league ROSHN $FORCE --out stations/ROSHN.json
+            node "$S" --league ROSHN $FORCE --out stations/ROSHN.json 2>&1 | tee -a "$RUNNER_TEMP/crawl.log"
           fi
       - name: Save the numbers
         id: save
@@ -94,6 +96,57 @@ jobs:
             git pull --rebase --autostash
             git push
           fi
+      # Pending-station alert. A station whose band could not be read in full is
+      # saved as pending (or, when an older count exists, kept as it was), and
+      # the screen then shows numbers that are not this round's. After a run that
+      # leaves a station pending, the phone gets one message naming the league,
+      # the station size and the round. It reads two sources on purpose: the
+      # saved files (a station with no earlier count lands there as pending) and
+      # the counter's own log lines (a station that kept its old count is only
+      # named there). Never fails the run; with no Telegram secrets it prints one
+      # line and exits 0.
+      - name: Alert on pending stations
+        if: success()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -uo pipefail
+          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
+            echo "Telegram secrets are not set — skipping the pending-station alert."
+            exit 0
+          fi
+          BODY=""
+          for LG in EPL ROSHN; do
+            F="stations/${LG}.json"
+            [ -f "$F" ] || continue
+            GW=$(jq -r '.gw // "?"' "$F")
+            ROWS=$(jq -r --arg lg "$LG" --arg gw "$GW" '
+              (.stations // []) | map(select(.pending == true)) |
+              .[] | "• \($lg) · محطة \(.size) · جولة \($gw) (اتقرأ \(.covered // 0) من \(.size))"' "$F")
+            [ -n "$ROWS" ] && BODY="${BODY}${ROWS}"$'\n'
+          done
+          LOG="$RUNNER_TEMP/crawl.log"
+          if [ -f "$LOG" ]; then
+            FROM_LOG=$(grep -F 'is pending this run' "$LOG" \
+              | sed -E 's/^([A-Z]+): station ([0-9]+) is pending this run.*/• \1 · محطة \2 · العدّ الجديد ناقص (اتحفظ العدّ القديم)/' \
+              | sort -u)
+            [ -n "$FROM_LOG" ] && BODY="${BODY}${FROM_LOG}"$'\n'
+          fi
+          BODY=$(printf '%s' "$BODY" | sed '/^$/d' | sort -u)
+          if [ -z "$BODY" ]; then
+            echo "No pending stations."
+            exit 0
+          fi
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          TEXT="⚠️ محطات الترتيب فيها عدّ ناقص (pending)"$'\n'"${BODY}"$'\n'"التشغيل: ${RUN_URL}"
+          echo "Sending the pending-station alert:"
+          printf '%s\n' "$TEXT"
+          curl -sS --fail-with-body --max-time 20 -X POST \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${TEXT}" \
+            --data-urlencode "disable_web_page_preview=true" || true
       # Failure alert. Deliberately the last step and never allowed to fail the
       # run itself: with no secrets set it prints one line and exits 0, and the
       # curl ends in `|| true` so a Telegram outage cannot change the outcome.

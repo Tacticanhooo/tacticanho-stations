@@ -121,13 +121,16 @@ jobs:
             git pull --rebase --autostash
             git push
           fi
-      # Guard against a green run that counted nothing. Two shapes: a manual run
-      # whose league never matched anything (both league steps skipped), and a
-      # scheduled run where the gate asked for a count but a league step wrote no
-      # file. A scheduled fire whose gate said skip for both leagues is not a
-      # failure: that is the normal "nothing to count yet", and the skip alert
-      # below is what reports it. Runs after "Save the numbers" so a league that
-      # did write its file is still committed before the run goes red.
+      # Guard against a green run that counted nothing. Three shapes: a manual
+      # run whose league never matched anything (both league steps skipped), a
+      # step that ran but wrote no file (the counter said the deadline is still
+      # too far away, or it crashed), and a scheduled fire whose gate said skip
+      # for both leagues — that last one is not a failure, it is the normal
+      # "nothing to count yet", and the skip alert below is what reports it.
+      # "Already counted" is accepted as a real outcome, so a manual run on a
+      # round that is already in the file is not a red run. Runs after "Save the
+      # numbers" so a league that did write its file is still committed before
+      # the run goes red.
       - name: Fail if nothing was counted
         id: guard
         if: always() && !cancelled()
@@ -135,6 +138,7 @@ jobs:
           set -uo pipefail
           LOG="$RUNNER_TEMP/crawl.log"
           wrote() { [ -f "$LOG" ] && grep -qF "$1: wrote " "$LOG"; }
+          already() { [ -f "$LOG" ] && grep -qE "^$1: .*already counted for round" "$LOG"; }
           E="${{ steps.epl.outcome }}"
           R="${{ steps.roshn.outcome }}"
           GE="${{ steps.gate.outputs.epl }}"
@@ -148,17 +152,19 @@ jobs:
             echo "::error::Nothing ran: no league was counted. league input was '${{ inputs.league }}' (EPL step: ${E:-none}, ROSHN step: ${R:-none}; gate: EPL '${GE:-}' ROSHN '${GR:-}'). A green run that counts nothing is not a success."
             exit 1
           fi
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            MISSING=""
-            if [ "$E" = "success" ] && ! wrote EPL; then MISSING="$MISSING EPL"; fi
-            if [ "$R" = "success" ] && ! wrote ROSHN; then MISSING="$MISSING ROSHN"; fi
-            if [ -n "$MISSING" ]; then
-              echo "::error::The gate asked for a count but no file was written for:$MISSING"
-              if [ -f "$LOG" ]; then tail -n 20 "$LOG"; fi
-              exit 1
-            fi
+          MISSING=""
+          for pair in "EPL:$E" "ROSHN:$R"; do
+            LG="${pair%%:*}"
+            OC="${pair#*:}"
+            [ "$OC" = "success" ] || continue
+            if ! wrote "$LG" && ! already "$LG"; then MISSING="$MISSING $LG"; fi
+          done
+          if [ -n "$MISSING" ]; then
+            echo "::error::A league step ran but counted nothing for:$MISSING — the log has no 'wrote' line and no 'already counted' line for it."
+            if [ -f "$LOG" ]; then tail -n 20 "$LOG"; fi
+            exit 1
           fi
-          echo "OK: a league step ran and wrote its count."
+          echo "OK: every league step that ran wrote its count or found it already counted."
       # Pending-station alert. A station whose band could not be read in full is
       # saved as pending (or, when an older count exists, kept as it was), and
       # the screen then shows numbers that are not this round's. After a run that

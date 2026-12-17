@@ -10,7 +10,13 @@ on:
     - cron: "52 * * * *"
   workflow_dispatch:
     inputs:
-      league: {description: "EPL, ROSHN or BOTH", default: "BOTH"}
+      # A dropdown, not free text: a mistyped league used to skip both leagues
+      # and still leave a green run. The guard step below now fails such a run.
+      league:
+        description: "Which league to count (EPL, ROSHN or BOTH)"
+        type: choice
+        options: ["EPL", "ROSHN", "BOTH"]
+        default: "BOTH"
       station: {description: "One station size, or empty for the whole ladder", default: ""}
       force: {description: "Recount even if this round is already counted (never before the deadline)", type: choice, options: ["false", "true"], default: "false"}
       only: {description: "kept for compatibility; ignored", default: ""}
@@ -23,10 +29,11 @@ concurrency:
 jobs:
   stations:
     runs-on: ubuntu-latest
-    # The whole ladder is now one short run per league (about 4,500 squads for
-    # EPL and 2,500 for ROSHN), so a run that reaches this limit is broken, not
-    # slow.
-    timeout-minutes: 60
+    # Budget for the longer gate wait: the gate may sit up to 60 minutes for a
+    # deadline (both checks run side by side, so that wait is paid once), then
+    # the two counts take about two minutes together. 90 leaves room for a slow
+    # queue and the save.
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -45,11 +52,29 @@ jobs:
         id: gate
         if: github.event_name == 'schedule'
         continue-on-error: true
-        timeout-minutes: 45
+        # 60 minutes of waiting plus a few API calls. The two checks run at the
+        # same time, so this covers one wait, not two.
+        timeout-minutes: 70
         run: |
+          set -uo pipefail
           S="$RUNNER_TEMP/crawl-stations.mjs"
-          e=$(node "$S" --league EPL --check --wait-max 30 || echo skip)
-          r=$(node "$S" --league ROSHN --check --wait-max 30 || echo skip)
+          # Both checks run side by side: each may sit and wait for its own
+          # deadline, so in parallel the gate pays the longest wait instead of
+          # the sum of both. --wait-max 60 lets a fire up to an hour before a
+          # deadline count that round instead of skipping it; the counter returns
+          # the moment the deadline is nearer than that, so a closer deadline is
+          # never held back. An empty answer (a crashed check) still reads as
+          # skip, exactly as before, and its error text is kept for the alert.
+          node "$S" --league EPL --check --wait-max 60 > "$RUNNER_TEMP/gate-epl.out" 2>> "$RUNNER_TEMP/gate-epl.err" &
+          p_epl=$!
+          node "$S" --league ROSHN --check --wait-max 60 > "$RUNNER_TEMP/gate-roshn.out" 2>> "$RUNNER_TEMP/gate-roshn.err" &
+          p_roshn=$!
+          wait $p_epl || true
+          wait $p_roshn || true
+          e=$(tr -d '[:space:]' < "$RUNNER_TEMP/gate-epl.out" || true)
+          r=$(tr -d '[:space:]' < "$RUNNER_TEMP/gate-roshn.out" || true)
+          [ -n "$e" ] || e=skip
+          [ -n "$r" ] || r=skip
           echo "epl=$e" >> "$GITHUB_OUTPUT"
           echo "roshn=$r" >> "$GITHUB_OUTPUT"
           echo "EPL $e, ROSHN $r"
@@ -96,6 +121,44 @@ jobs:
             git pull --rebase --autostash
             git push
           fi
+      # Guard against a green run that counted nothing. Two shapes: a manual run
+      # whose league never matched anything (both league steps skipped), and a
+      # scheduled run where the gate asked for a count but a league step wrote no
+      # file. A scheduled fire whose gate said skip for both leagues is not a
+      # failure: that is the normal "nothing to count yet", and the skip alert
+      # below is what reports it. Runs after "Save the numbers" so a league that
+      # did write its file is still committed before the run goes red.
+      - name: Fail if nothing was counted
+        id: guard
+        if: always() && !cancelled()
+        run: |
+          set -uo pipefail
+          LOG="$RUNNER_TEMP/crawl.log"
+          wrote() { [ -f "$LOG" ] && grep -qF "$1: wrote " "$LOG"; }
+          E="${{ steps.epl.outcome }}"
+          R="${{ steps.roshn.outcome }}"
+          GE="${{ steps.gate.outputs.epl }}"
+          GR="${{ steps.gate.outputs.roshn }}"
+          echo "EPL step: ${E:-none} | ROSHN step: ${R:-none} | gate: EPL '${GE:-}' ROSHN '${GR:-}'"
+          if [ "$E" = "skipped" ] && [ "$R" = "skipped" ]; then
+            if [ "${{ github.event_name }}" = "schedule" ] && [ "$GE" = "skip" ] && [ "$GR" = "skip" ]; then
+              echo "Gate said skip for both leagues — nothing to count in this fire."
+              exit 0
+            fi
+            echo "::error::Nothing ran: no league was counted. league input was '${{ inputs.league }}' (EPL step: ${E:-none}, ROSHN step: ${R:-none}; gate: EPL '${GE:-}' ROSHN '${GR:-}'). A green run that counts nothing is not a success."
+            exit 1
+          fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            MISSING=""
+            if [ "$E" = "success" ] && ! wrote EPL; then MISSING="$MISSING EPL"; fi
+            if [ "$R" = "success" ] && ! wrote ROSHN; then MISSING="$MISSING ROSHN"; fi
+            if [ -n "$MISSING" ]; then
+              echo "::error::The gate asked for a count but no file was written for:$MISSING"
+              if [ -f "$LOG" ]; then tail -n 20 "$LOG"; fi
+              exit 1
+            fi
+          fi
+          echo "OK: a league step ran and wrote its count."
       # Pending-station alert. A station whose band could not be read in full is
       # saved as pending (or, when an older count exists, kept as it was), and
       # the screen then shows numbers that are not this round's. After a run that
@@ -148,6 +211,82 @@ jobs:
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=${TEXT}" \
             --data-urlencode "disable_web_page_preview=true" || true
+      # Gate-skip alert with a cooldown. The gate has continue-on-error on
+      # purpose, so a quiet "skip" — and a crashed check, which also lands here —
+      # used to leave a green run that said nothing at all. This step tells the
+      # phone once, then keeps quiet: the last alert is kept in the Actions cache
+      # (no repo file, no new secret), and the same message is suppressed for
+      # SKIP_ALERT_COOLDOWN_MINUTES (6 hours). A different message — a new round,
+      # or the gate now printing an error — sends immediately. If Telegram is
+      # down the state is not saved, so the next fire tries again.
+      - name: Restore the skip-alert state
+        id: skipstate
+        if: success() && github.event_name == 'schedule' && steps.gate.outputs.epl == 'skip' && steps.gate.outputs.roshn == 'skip'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/skip-alert
+          key: skip-alert-${{ github.run_id }}
+          restore-keys: |
+            skip-alert-
+      - name: Alert when the gate skipped
+        id: skipalert
+        if: success() && github.event_name == 'schedule' && steps.gate.outputs.epl == 'skip' && steps.gate.outputs.roshn == 'skip'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SKIP_ALERT_COOLDOWN_MINUTES: "360"
+        run: |
+          set -uo pipefail
+          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
+            echo "Telegram secrets are not set — skipping the gate-skip alert."
+            exit 0
+          fi
+          EPL_GW=$(jq -r '.gw // "?"' stations/EPL.json 2>/dev/null || echo "?")
+          ROSHN_GW=$(jq -r '.gw // "?"' stations/ROSHN.json 2>/dev/null || echo "?")
+          BODY="⚠️ محطات الترتيب: البوابة خرجت skip — التشغيل ده ما عدّش حاجة"$'\n'
+          BODY="${BODY}الدوري: EPL و ROSHN"$'\n'
+          BODY="${BODY}آخر جولة متسجلة: EPL جولة ${EPL_GW} · ROSHN جولة ${ROSHN_GW}"$'\n'
+          ERR=$(cat "$RUNNER_TEMP/gate-epl.err" "$RUNNER_TEMP/gate-roshn.err" 2>/dev/null | grep -v '^[[:space:]]*$' | head -n 1 || true)
+          if [ -n "$ERR" ]; then
+            BODY="${BODY}خطأ من البوابة: ${ERR}"$'\n'
+          fi
+          STATE_DIR="$RUNNER_TEMP/skip-alert"
+          STATE="$STATE_DIR/state"
+          mkdir -p "$STATE_DIR"
+          NOW=$(date +%s)
+          FP=$(printf '%s' "$BODY" | md5sum | cut -d' ' -f1)
+          if [ -f "$STATE" ]; then
+            LAST_TS=$(cut -d'|' -f1 "$STATE" 2>/dev/null || echo 0)
+            LAST_FP=$(cut -d'|' -f2 "$STATE" 2>/dev/null || echo "")
+            case "$LAST_TS" in ''|*[!0-9]*) LAST_TS=0 ;; esac
+            AGE=$(( NOW - LAST_TS ))
+            if [ "$LAST_FP" = "$FP" ] && [ "$AGE" -lt $(( SKIP_ALERT_COOLDOWN_MINUTES * 60 )) ]; then
+              echo "Same gate-skip message already sent ${AGE}s ago — cooling down ${SKIP_ALERT_COOLDOWN_MINUTES} min, nothing sent."
+              exit 0
+            fi
+          fi
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          TEXT="${BODY}التشغيل: ${RUN_URL}"
+          echo "Sending the gate-skip alert:"
+          printf '%s\n' "$TEXT"
+          if curl -sS --fail-with-body --max-time 20 -X POST \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${TEXT}" \
+            --data-urlencode "disable_web_page_preview=true"; then
+            printf '%s|%s\n' "$NOW" "$FP" > "$STATE"
+            echo "sent=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Telegram send failed — the state is not saved, so the next fire tries again."
+          fi
+      - name: Save the skip-alert state
+        id: skipsave
+        if: success() && steps.skipalert.outputs.sent == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/skip-alert
+          key: skip-alert-${{ github.run_id }}
       # Failure alert. Deliberately the last step and never allowed to fail the
       # run itself: with no secrets set it prints one line and exits 0, and the
       # curl ends in `|| true` so a Telegram outage cannot change the outcome.
@@ -167,6 +306,7 @@ jobs:
           elif [ "${{ steps.epl.outcome }}" = "failure" ]; then FAILED="EPL stations"
           elif [ "${{ steps.roshn.outcome }}" = "failure" ]; then FAILED="ROSHN stations"
           elif [ "${{ steps.save.outcome }}" = "failure" ]; then FAILED="Save the numbers"
+          elif [ "${{ steps.guard.outcome }}" = "failure" ]; then FAILED="Fail if nothing was counted"
           elif [ "${{ steps.pending.outcome }}" = "failure" ]; then FAILED="Alert on pending stations"
           fi
           LEAGUE="BOTH"

@@ -1,0 +1,58 @@
+# Hourly price tracking for «تغيّر الأسعار».
+# Copy this file into Tacticanhooo/tacticanho-stations at .github/workflows/prices.yml.
+# It downloads the tracker that ships with the app, runs it for both games and
+# commits the two files it writes.
+name: prices
+
+on:
+  schedule:
+    # Five past every hour: the English game moves prices on the hour, and the
+    # snapshot is taken just after so a move is never missed.
+    - cron: '5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch the tracker
+        # Uses the copy committed in this repo when the download fails (for
+        # example before the app build that ships it is live).
+        run: |
+          curl -fsSL https://tacticanho.vercel.app/stations/crawl-prices.mjs -o /tmp/crawl-prices.mjs \
+            && mv /tmp/crawl-prices.mjs crawl-prices.mjs \
+            || test -f crawl-prices.mjs
+
+      - name: Premier League
+        run: node crawl-prices.mjs --league EPL --out prices/EPL.json
+
+      - name: Roshn League
+        run: node crawl-prices.mjs --league ROSHN --out prices/ROSHN.json
+
+      - name: Commit the snapshot
+        run: |
+          git config user.name "tacticanho-prices"
+          git config user.email "prices@users.noreply.github.com"
+          git add prices/EPL.json prices/ROSHN.json
+          if git diff --quiet --cached; then
+            echo "no change"
+          else
+            git commit -m "prices: hourly snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+

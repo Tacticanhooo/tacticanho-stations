@@ -332,3 +332,67 @@ jobs:
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=${TEXT}" \
             --data-urlencode "disable_web_page_preview=true" || true
+  # ---------------------------------------------------------------------------
+  # Hourly price snapshot for «تغيّر الأسعار», added inside this workflow on
+  # purpose: GitHub has been honouring this workflow's schedule (runs #176-#186)
+  # and barely firing the separate `prices` workflow (2 runs in 12 hours, one of
+  # them ~25 minutes late). This job is self-contained: it writes prices/ only
+  # and cannot change what the stations job counts.
+  #
+  # It inherits this workflow's schedule (four fires an hour, plus every manual
+  # dispatch), which is what we want: the tracker is idempotent — re-reading the
+  # same counters writes the same numbers — and a denser snapshot makes the
+  # threshold calibration tighter, never looser.
+  # ---------------------------------------------------------------------------
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Fetch the price tracker
+        # The copy that ships with the app first; the copy committed in this
+        # repo when the download fails, exactly as prices.yml does.
+        run: |
+          set -uo pipefail
+          P="$RUNNER_TEMP/crawl-prices.mjs"
+          if curl -fsSL "https://tacticanho.vercel.app/stations/crawl-prices.mjs" -o "$P"; then
+            echo "tracker downloaded from the app"
+          else
+            echo "download failed — using the copy committed in this repo"
+            cp crawl-prices.mjs "$P"
+          fi
+          head -n 1 "$P" | grep -q '^#!/usr/bin/env node'
+          node --check "$P"
+      - name: Snapshot both games
+        run: |
+          set -uo pipefail
+          P="$RUNNER_TEMP/crawl-prices.mjs"
+          node "$P" --league EPL --out prices/EPL.json
+          node "$P" --league ROSHN --out prices/ROSHN.json
+      - name: Commit the snapshot
+        # The stations job may be pushing at the same moment (it can sit in the
+        # gate for up to an hour), so a rejected push is rebased and retried
+        # instead of failing the run on the first collision.
+        run: |
+          set -uo pipefail
+          git config user.name "tacticanho-prices"
+          git config user.email "prices@users.noreply.github.com"
+          git add prices/EPL.json prices/ROSHN.json
+          if git diff --quiet --cached; then
+            echo "no change"
+            exit 0
+          fi
+          git commit -m "prices: snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            if git push; then echo "pushed the price snapshot"; exit 0; fi
+            echo "push rejected (attempt $i) — rebasing on the latest main"
+            git pull --rebase --autostash || true
+            sleep 5
+          done
+          echo "::error::could not push the price snapshot after 3 attempts"
+          exit 1

@@ -1,15 +1,15 @@
 {
  "league": "ROSHN",
- "updatedAt": "2026-12-24T02:27:20.270Z",
- "observed_update_utc_hour": 5,
+ "updatedAt": "2026-12-24T03:05:45.919Z",
+ "observed_update_utc_hour": 3,
  "threshold": {
   "rise": 9,
-  "fall": 4000,
-  "calibrated": false,
-  "samples": 0,
-  "note": "first guess — no move observed yet"
+  "fall": 1,
+  "calibrated": true,
+  "samples": 1,
+  "note": "calibrated from the moves this run saw"
  },
- "moves": 0,
+ "moves": 1,
  "players": {
   "1": {
    "element": 1,
@@ -280,7 +280,7 @@
    "transfers_in_at_change": 88,
    "transfers_out_at_change": 85,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "17": {
@@ -344,11 +344,11 @@
    "last_cost": 44,
    "last_change_utc": null,
    "transfers_in": 3926,
-   "transfers_out": 3857,
+   "transfers_out": 3858,
    "transfers_in_at_change": 3926,
    "transfers_out_at_change": 3845,
-   "delta_net": -12,
-   "progress_pct": -0.3,
+   "delta_net": -13,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "21": {
@@ -382,7 +382,7 @@
    "transfers_in_at_change": 15250,
    "transfers_out_at_change": 6586,
    "delta_net": -59,
-   "progress_pct": -1.5,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "23": {
@@ -411,11 +411,11 @@
    "cost": 57,
    "last_cost": 57,
    "last_change_utc": "2026-12-23T05:30:31.951Z",
-   "transfers_in": 20274,
+   "transfers_in": 20277,
    "transfers_out": 13952,
    "transfers_in_at_change": 20208,
    "transfers_out_at_change": 13940,
-   "delta_net": 54,
+   "delta_net": 57,
    "progress_pct": 200,
    "direction": "rise"
   },
@@ -433,7 +433,7 @@
    "transfers_in_at_change": 633,
    "transfers_out_at_change": 1042,
    "delta_net": -3,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "26": {
@@ -446,12 +446,12 @@
    "last_cost": 49,
    "last_change_utc": null,
    "transfers_in": 379,
-   "transfers_out": 382,
+   "transfers_out": 383,
    "transfers_in_at_change": 379,
    "transfers_out_at_change": 382,
-   "delta_net": 0,
-   "progress_pct": 0,
-   "direction": "rise"
+   "delta_net": -1,
+   "progress_pct": -111,
+   "direction": "fall"
   },
   "27": {
    "element": 27,
@@ -479,11 +479,11 @@
    "cost": 45,
    "last_cost": 45,
    "last_change_utc": null,
-   "transfers_in": 2099,
+   "transfers_in": 2100,
    "transfers_out": 962,
    "transfers_in_at_change": 2075,
    "transfers_out_at_change": 960,
-   "delta_net": 22,
+   "delta_net": 23,
    "progress_pct": 200,
    "direction": "rise"
   },
@@ -807,7 +807,7 @@
    "transfers_in_at_change": 864,
    "transfers_out_at_change": 822,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.8,
    "direction": "fall"
   },
   "48": {
@@ -858,7 +858,7 @@
    "transfers_in_at_change": 9,
    "transfers_out_at_change": 104,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "51": {
@@ -875,7 +875,7 @@
    "transfers_in_at_change": 3780,
    "transfers_out_at_change": 3056,
    "delta_net": -4,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "52": {
@@ -892,7 +892,7 @@
    "transfers_in_at_change": 1302,
    "transfers_out_at_change": 3511,
    "delta_net": -3,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "53": {
@@ -909,7 +909,7 @@
    "transfers_in_at_change": 1298,
    "transfers_out_at_change": 876,
    "delta_net": -8,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "54": {
@@ -994,7 +994,7 @@
    "transfers_in_at_change": 203,
    "transfers_out_at_change": 196,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "59": {
@@ -1096,7 +1096,7 @@
    "transfers_in_at_change": 145,
    "transfers_out_at_change": 131,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "65": {
@@ -1113,7 +1113,7 @@
    "transfers_in_at_change": 1755,
    "transfers_out_at_change": 2148,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "66": {
@@ -1215,7 +1215,7 @@
    "transfers_in_at_change": 124,
    "transfers_out_at_change": 397,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.8,
    "direction": "fall"
   },
   "72": {
@@ -1232,7 +1232,7 @@
    "transfers_in_at_change": 158,
    "transfers_out_at_change": 143,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "73": {
@@ -1262,11 +1262,11 @@
    "last_cost": 123,
    "last_change_utc": null,
    "transfers_in": 49455,
-   "transfers_out": 36689,
+   "transfers_out": 36691,
    "transfers_in_at_change": 49443,
    "transfers_out_at_change": 36403,
-   "delta_net": -274,
-   "progress_pct": -5.7,
+   "delta_net": -276,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "75": {
@@ -1279,11 +1279,11 @@
    "last_cost": 78,
    "last_change_utc": null,
    "transfers_in": 19005,
-   "transfers_out": 17640,
+   "transfers_out": 17641,
    "transfers_in_at_change": 19000,
    "transfers_out_at_change": 17596,
-   "delta_net": -39,
-   "progress_pct": -1,
+   "delta_net": -40,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "76": {
@@ -1313,11 +1313,11 @@
    "last_cost": 69,
    "last_change_utc": null,
    "transfers_in": 29301,
-   "transfers_out": 25746,
+   "transfers_out": 25747,
    "transfers_in_at_change": 29299,
    "transfers_out_at_change": 25712,
-   "delta_net": -32,
-   "progress_pct": -0.8,
+   "delta_net": -33,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "78": {
@@ -1385,7 +1385,7 @@
    "transfers_in_at_change": 3362,
    "transfers_out_at_change": 7312,
    "delta_net": -3,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "82": {
@@ -1415,11 +1415,11 @@
    "last_cost": 56,
    "last_change_utc": null,
    "transfers_in": 12936,
-   "transfers_out": 21652,
+   "transfers_out": 21653,
    "transfers_in_at_change": 12928,
    "transfers_out_at_change": 21642,
-   "delta_net": -2,
-   "progress_pct": 0,
+   "delta_net": -3,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "84": {
@@ -1431,13 +1431,13 @@
    "cost": 54,
    "last_cost": 54,
    "last_change_utc": null,
-   "transfers_in": 167,
+   "transfers_in": 168,
    "transfers_out": 421,
    "transfers_in_at_change": 167,
    "transfers_out_at_change": 420,
-   "delta_net": -1,
+   "delta_net": 0,
    "progress_pct": 0,
-   "direction": "fall"
+   "direction": "rise"
   },
   "85": {
    "element": 85,
@@ -1453,7 +1453,7 @@
    "transfers_in_at_change": 1344,
    "transfers_out_at_change": 1666,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -109.9,
    "direction": "fall"
   },
   "86": {
@@ -1487,7 +1487,7 @@
    "transfers_in_at_change": 1911,
    "transfers_out_at_change": 5106,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -109.3,
    "direction": "fall"
   },
   "88": {
@@ -1521,7 +1521,7 @@
    "transfers_in_at_change": 3868,
    "transfers_out_at_change": 3377,
    "delta_net": -9,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "90": {
@@ -1538,7 +1538,7 @@
    "transfers_in_at_change": 82,
    "transfers_out_at_change": 96,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "91": {
@@ -1555,7 +1555,7 @@
    "transfers_in_at_change": 2064,
    "transfers_out_at_change": 4380,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "92": {
@@ -1725,7 +1725,7 @@
    "transfers_in_at_change": 2785,
    "transfers_out_at_change": 4222,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "102": {
@@ -1737,12 +1737,12 @@
    "cost": 45,
    "last_cost": 45,
    "last_change_utc": null,
-   "transfers_in": 10326,
+   "transfers_in": 10327,
    "transfers_out": 3541,
    "transfers_in_at_change": 10318,
    "transfers_out_at_change": 3488,
-   "delta_net": -45,
-   "progress_pct": -1.2,
+   "delta_net": -44,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "103": {
@@ -1895,7 +1895,7 @@
    "transfers_in_at_change": 12,
    "transfers_out_at_change": 16,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111.1,
    "direction": "fall"
   },
   "112": {
@@ -1929,7 +1929,7 @@
    "transfers_in_at_change": 28,
    "transfers_out_at_change": 56,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "114": {
@@ -2180,12 +2180,12 @@
    "last_cost": 42,
    "last_change_utc": null,
    "transfers_in": 200,
-   "transfers_out": 330,
+   "transfers_out": 331,
    "transfers_in_at_change": 199,
    "transfers_out_at_change": 329,
-   "delta_net": 0,
-   "progress_pct": 0,
-   "direction": "rise"
+   "delta_net": -1,
+   "progress_pct": -111,
+   "direction": "fall"
   },
   "129": {
    "element": 129,
@@ -2201,7 +2201,7 @@
    "transfers_in_at_change": 413,
    "transfers_out_at_change": 245,
    "delta_net": -3,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "130": {
@@ -2235,7 +2235,7 @@
    "transfers_in_at_change": 29,
    "transfers_out_at_change": 29,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "132": {
@@ -2303,7 +2303,7 @@
    "transfers_in_at_change": 270,
    "transfers_out_at_change": 283,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.7,
    "direction": "fall"
   },
   "136": {
@@ -2320,7 +2320,7 @@
    "transfers_in_at_change": 287,
    "transfers_out_at_change": 514,
    "delta_net": -3,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "137": {
@@ -2571,11 +2571,11 @@
    "last_cost": 52,
    "last_change_utc": null,
    "transfers_in": 6837,
-   "transfers_out": 3322,
+   "transfers_out": 3323,
    "transfers_in_at_change": 6816,
    "transfers_out_at_change": 3306,
-   "delta_net": 5,
-   "progress_pct": 59.7,
+   "delta_net": 4,
+   "progress_pct": 47.7,
    "direction": "rise"
   },
   "152": {
@@ -2592,7 +2592,7 @@
    "transfers_in_at_change": 310,
    "transfers_out_at_change": 439,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.8,
    "direction": "fall"
   },
   "153": {
@@ -2609,7 +2609,7 @@
    "transfers_in_at_change": 2799,
    "transfers_out_at_change": 5040,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "154": {
@@ -2711,7 +2711,7 @@
    "transfers_in_at_change": 2964,
    "transfers_out_at_change": 1983,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "160": {
@@ -2847,7 +2847,7 @@
    "transfers_in_at_change": 204,
    "transfers_out_at_change": 1788,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.5,
    "direction": "fall"
   },
   "168": {
@@ -2949,7 +2949,7 @@
    "transfers_in_at_change": 1103,
    "transfers_out_at_change": 1564,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.7,
    "direction": "fall"
   },
   "174": {
@@ -2983,7 +2983,7 @@
    "transfers_in_at_change": 3998,
    "transfers_out_at_change": 385,
    "delta_net": -6,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "176": {
@@ -3012,11 +3012,11 @@
    "cost": 73,
    "last_cost": 73,
    "last_change_utc": null,
-   "transfers_in": 14700,
+   "transfers_in": 14701,
    "transfers_out": 13144,
    "transfers_in_at_change": 14655,
    "transfers_out_at_change": 13138,
-   "delta_net": 39,
+   "delta_net": 40,
    "progress_pct": 200,
    "direction": "rise"
   },
@@ -3051,7 +3051,7 @@
    "transfers_in_at_change": 327,
    "transfers_out_at_change": 3986,
    "delta_net": -7,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "180": {
@@ -3081,11 +3081,11 @@
    "last_cost": 51,
    "last_change_utc": null,
    "transfers_in": 15722,
-   "transfers_out": 12800,
+   "transfers_out": 12801,
    "transfers_in_at_change": 15700,
    "transfers_out_at_change": 12767,
-   "delta_net": -11,
-   "progress_pct": -0.3,
+   "delta_net": -12,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "182": {
@@ -3102,7 +3102,7 @@
    "transfers_in_at_change": 2935,
    "transfers_out_at_change": 21946,
    "delta_net": -3,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "183": {
@@ -3119,7 +3119,7 @@
    "transfers_in_at_change": 247,
    "transfers_out_at_change": 3664,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.2,
    "direction": "fall"
   },
   "184": {
@@ -3170,7 +3170,7 @@
    "transfers_in_at_change": 2456,
    "transfers_out_at_change": 2936,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.4,
    "direction": "fall"
   },
   "187": {
@@ -3250,11 +3250,11 @@
    "cost": 57,
    "last_cost": 57,
    "last_change_utc": null,
-   "transfers_in": 34819,
+   "transfers_in": 34821,
    "transfers_out": 13164,
    "transfers_in_at_change": 34765,
    "transfers_out_at_change": 13148,
-   "delta_net": 38,
+   "delta_net": 40,
    "progress_pct": 200,
    "direction": "rise"
   },
@@ -3408,7 +3408,7 @@
    "transfers_in_at_change": 31721,
    "transfers_out_at_change": 23657,
    "delta_net": -2,
-   "progress_pct": 0,
+   "progress_pct": -180.6,
    "direction": "fall"
   },
   "201": {
@@ -3527,7 +3527,7 @@
    "transfers_in_at_change": 15214,
    "transfers_out_at_change": 11246,
    "delta_net": -11,
-   "progress_pct": -0.3,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "208": {
@@ -3561,7 +3561,7 @@
    "transfers_in_at_change": 6072,
    "transfers_out_at_change": 5902,
    "delta_net": -4,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "210": {
@@ -3612,7 +3612,7 @@
    "transfers_in_at_change": 7698,
    "transfers_out_at_change": 15233,
    "delta_net": -11,
-   "progress_pct": -0.3,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "213": {
@@ -3709,11 +3709,11 @@
    "cost": 49,
    "last_cost": 49,
    "last_change_utc": null,
-   "transfers_in": 16633,
+   "transfers_in": 16634,
    "transfers_out": 6019,
    "transfers_in_at_change": 16592,
    "transfers_out_at_change": 5996,
-   "delta_net": 18,
+   "delta_net": 19,
    "progress_pct": 200,
    "direction": "rise"
   },
@@ -3812,11 +3812,11 @@
    "last_cost": 61,
    "last_change_utc": null,
    "transfers_in": 20102,
-   "transfers_out": 16934,
+   "transfers_out": 16935,
    "transfers_in_at_change": 20076,
    "transfers_out_at_change": 16922,
-   "delta_net": 14,
-   "progress_pct": 158.4,
+   "delta_net": 13,
+   "progress_pct": 147.1,
    "direction": "rise"
   },
   "225": {
@@ -3833,7 +3833,7 @@
    "transfers_in_at_change": 162,
    "transfers_out_at_change": 121,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "226": {
@@ -3867,7 +3867,7 @@
    "transfers_in_at_change": 64,
    "transfers_out_at_change": 99,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "228": {
@@ -3952,7 +3952,7 @@
    "transfers_in_at_change": 356,
    "transfers_out_at_change": 10487,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -108.1,
    "direction": "fall"
   },
   "233": {
@@ -4084,11 +4084,11 @@
    "last_cost": 68,
    "last_change_utc": null,
    "transfers_in": 22936,
-   "transfers_out": 31787,
+   "transfers_out": 31788,
    "transfers_in_at_change": 22936,
    "transfers_out_at_change": 31767,
-   "delta_net": -20,
-   "progress_pct": -0.5,
+   "delta_net": -21,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "241": {
@@ -4122,7 +4122,7 @@
    "transfers_in_at_change": 460,
    "transfers_out_at_change": 356,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.7,
    "direction": "fall"
   },
   "243": {
@@ -4156,7 +4156,7 @@
    "transfers_in_at_change": 5296,
    "transfers_out_at_change": 4267,
    "delta_net": -3,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "245": {
@@ -4275,7 +4275,7 @@
    "transfers_in_at_change": 498,
    "transfers_out_at_change": 324,
    "delta_net": -3,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "252": {
@@ -4394,7 +4394,7 @@
    "transfers_in_at_change": 5910,
    "transfers_out_at_change": 13534,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -108.1,
    "direction": "fall"
   },
   "259": {
@@ -4445,7 +4445,7 @@
    "transfers_in_at_change": 1635,
    "transfers_out_at_change": 1035,
    "delta_net": -10,
-   "progress_pct": -0.3,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "262": {
@@ -4581,7 +4581,7 @@
    "transfers_in_at_change": 305,
    "transfers_out_at_change": 217,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.9,
    "direction": "fall"
   },
   "270": {
@@ -4644,12 +4644,12 @@
    "cost": 47,
    "last_cost": 47,
    "last_change_utc": null,
-   "transfers_in": 45518,
-   "transfers_out": 23020,
+   "transfers_in": 45519,
+   "transfers_out": 23021,
    "transfers_in_at_change": 45491,
    "transfers_out_at_change": 22937,
    "delta_net": -56,
-   "progress_pct": -1.3,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "274": {
@@ -4666,7 +4666,7 @@
    "transfers_in_at_change": 125,
    "transfers_out_at_change": 778,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.7,
    "direction": "fall"
   },
   "275": {
@@ -4802,7 +4802,7 @@
    "transfers_in_at_change": 16504,
    "transfers_out_at_change": 8738,
    "delta_net": -11,
-   "progress_pct": -0.3,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "283": {
@@ -4819,7 +4819,7 @@
    "transfers_in_at_change": 75,
    "transfers_out_at_change": 620,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.7,
    "direction": "fall"
   },
   "284": {
@@ -4870,7 +4870,7 @@
    "transfers_in_at_change": 9347,
    "transfers_out_at_change": 6538,
    "delta_net": -11,
-   "progress_pct": -0.3,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "287": {
@@ -4938,7 +4938,7 @@
    "transfers_in_at_change": 6357,
    "transfers_out_at_change": 10724,
    "delta_net": -36,
-   "progress_pct": -0.9,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "291": {
@@ -4950,11 +4950,11 @@
    "cost": 81,
    "last_cost": 81,
    "last_change_utc": null,
-   "transfers_in": 26405,
+   "transfers_in": 26406,
    "transfers_out": 22060,
    "transfers_in_at_change": 26361,
    "transfers_out_at_change": 22048,
-   "delta_net": 32,
+   "delta_net": 33,
    "progress_pct": 200,
    "direction": "rise"
   },
@@ -4984,8 +4984,8 @@
    "cost": 84,
    "last_cost": 84,
    "last_change_utc": null,
-   "transfers_in": 10770,
-   "transfers_out": 9422,
+   "transfers_in": 10771,
+   "transfers_out": 9423,
    "transfers_in_at_change": 10589,
    "transfers_out_at_change": 9418,
    "delta_net": 177,
@@ -5006,7 +5006,7 @@
    "transfers_in_at_change": 6775,
    "transfers_out_at_change": 27826,
    "delta_net": -8,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "295": {
@@ -5023,7 +5023,7 @@
    "transfers_in_at_change": 125,
    "transfers_out_at_change": 1536,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.2,
    "direction": "fall"
   },
   "296": {
@@ -5040,7 +5040,7 @@
    "transfers_in_at_change": 133,
    "transfers_out_at_change": 175,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.9,
    "direction": "fall"
   },
   "297": {
@@ -5057,7 +5057,7 @@
    "transfers_in_at_change": 1336,
    "transfers_out_at_change": 2691,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "298": {
@@ -5074,7 +5074,7 @@
    "transfers_in_at_change": 788,
    "transfers_out_at_change": 899,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.4,
    "direction": "fall"
   },
   "299": {
@@ -5091,7 +5091,7 @@
    "transfers_in_at_change": 4503,
    "transfers_out_at_change": 2698,
    "delta_net": -8,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "300": {
@@ -5125,7 +5125,7 @@
    "transfers_in_at_change": 1502,
    "transfers_out_at_change": 3426,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -109,
    "direction": "fall"
   },
   "302": {
@@ -5159,7 +5159,7 @@
    "transfers_in_at_change": 338,
    "transfers_out_at_change": 398,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.8,
    "direction": "fall"
   },
   "304": {
@@ -5176,7 +5176,7 @@
    "transfers_in_at_change": 4799,
    "transfers_out_at_change": 5367,
    "delta_net": -9,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "305": {
@@ -5210,7 +5210,7 @@
    "transfers_in_at_change": 1046,
    "transfers_out_at_change": 919,
    "delta_net": -12,
-   "progress_pct": -0.3,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "307": {
@@ -5346,7 +5346,7 @@
    "transfers_in_at_change": 91,
    "transfers_out_at_change": 44,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "315": {
@@ -5562,11 +5562,11 @@
    "cost": 126,
    "last_cost": 126,
    "last_change_utc": "2026-12-23T05:30:31.951Z",
-   "transfers_in": 18098,
+   "transfers_in": 18099,
    "transfers_out": 16217,
    "transfers_in_at_change": 18045,
    "transfers_out_at_change": 16212,
-   "delta_net": 48,
+   "delta_net": 49,
    "progress_pct": 200,
    "direction": "rise"
   },
@@ -5579,12 +5579,12 @@
    "cost": 105,
    "last_cost": 105,
    "last_change_utc": null,
-   "transfers_in": 26380,
-   "transfers_out": 34949,
+   "transfers_in": 26381,
+   "transfers_out": 34951,
    "transfers_in_at_change": 26368,
    "transfers_out_at_change": 34899,
-   "delta_net": -38,
-   "progress_pct": -0.8,
+   "delta_net": -39,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "329": {
@@ -5597,11 +5597,11 @@
    "last_cost": 89,
    "last_change_utc": null,
    "transfers_in": 10435,
-   "transfers_out": 12720,
+   "transfers_out": 12721,
    "transfers_in_at_change": 10432,
    "transfers_out_at_change": 12705,
-   "delta_net": -12,
-   "progress_pct": -0.3,
+   "delta_net": -13,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "330": {
@@ -5630,12 +5630,12 @@
    "cost": 64,
    "last_cost": 64,
    "last_change_utc": null,
-   "transfers_in": 3020,
+   "transfers_in": 3021,
    "transfers_out": 8842,
    "transfers_in_at_change": 3017,
    "transfers_out_at_change": 8840,
-   "delta_net": 1,
-   "progress_pct": 11.7,
+   "delta_net": 2,
+   "progress_pct": 23.5,
    "direction": "rise"
   },
   "332": {
@@ -5648,11 +5648,11 @@
    "last_cost": 63,
    "last_change_utc": null,
    "transfers_in": 41581,
-   "transfers_out": 28146,
+   "transfers_out": 28147,
    "transfers_in_at_change": 41569,
    "transfers_out_at_change": 28057,
-   "delta_net": -77,
-   "progress_pct": -1.8,
+   "delta_net": -78,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "333": {
@@ -5669,7 +5669,7 @@
    "transfers_in_at_change": 5807,
    "transfers_out_at_change": 15787,
    "delta_net": -38,
-   "progress_pct": -1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "334": {
@@ -5720,7 +5720,7 @@
    "transfers_in_at_change": 3648,
    "transfers_out_at_change": 6515,
    "delta_net": -6,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "337": {
@@ -5737,7 +5737,7 @@
    "transfers_in_at_change": 200,
    "transfers_out_at_change": 206,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "338": {
@@ -5750,11 +5750,11 @@
    "last_cost": 50,
    "last_change_utc": null,
    "transfers_in": 15689,
-   "transfers_out": 14249,
+   "transfers_out": 14252,
    "transfers_in_at_change": 15687,
    "transfers_out_at_change": 14209,
-   "delta_net": -38,
-   "progress_pct": -1,
+   "delta_net": -41,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "339": {
@@ -5771,7 +5771,7 @@
    "transfers_in_at_change": 13158,
    "transfers_out_at_change": 10952,
    "delta_net": -4,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "340": {
@@ -6124,11 +6124,11 @@
    "last_cost": 39,
    "last_change_utc": null,
    "transfers_in": 10549,
-   "transfers_out": 10886,
+   "transfers_out": 10887,
    "transfers_in_at_change": 10545,
    "transfers_out_at_change": 10883,
-   "delta_net": 1,
-   "progress_pct": 11.8,
+   "delta_net": 0,
+   "progress_pct": 0,
    "direction": "rise"
   },
   "361": {
@@ -6179,7 +6179,7 @@
    "transfers_in_at_change": 317,
    "transfers_out_at_change": 948,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "364": {
@@ -6344,12 +6344,12 @@
    "cost": 46,
    "last_cost": 46,
    "last_change_utc": null,
-   "transfers_in": 3178,
+   "transfers_in": 3179,
    "transfers_out": 3449,
    "transfers_in_at_change": 3160,
    "transfers_out_at_change": 3443,
-   "delta_net": 12,
-   "progress_pct": 142.5,
+   "delta_net": 13,
+   "progress_pct": 154.3,
    "direction": "rise"
   },
   "374": {
@@ -6519,7 +6519,7 @@
    "transfers_in_at_change": 114,
    "transfers_out_at_change": 465,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.9,
    "direction": "fall"
   },
   "384": {
@@ -6587,7 +6587,7 @@
    "transfers_in_at_change": 23,
    "transfers_out_at_change": 37,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111.1,
    "direction": "fall"
   },
   "388": {
@@ -6672,7 +6672,7 @@
    "transfers_in_at_change": 56,
    "transfers_out_at_change": 6090,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -109.6,
    "direction": "fall"
   },
   "393": {
@@ -6706,7 +6706,7 @@
    "transfers_in_at_change": 2311,
    "transfers_out_at_change": 1674,
    "delta_net": -5,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "395": {
@@ -6723,7 +6723,7 @@
    "transfers_in_at_change": 1468,
    "transfers_out_at_change": 2142,
    "delta_net": -4,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "396": {
@@ -6740,7 +6740,7 @@
    "transfers_in_at_change": 12,
    "transfers_out_at_change": 2989,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "397": {
@@ -6757,7 +6757,7 @@
    "transfers_in_at_change": 2183,
    "transfers_out_at_change": 1887,
    "delta_net": -5,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "398": {
@@ -6774,7 +6774,7 @@
    "transfers_in_at_change": 2169,
    "transfers_out_at_change": 2207,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -109.5,
    "direction": "fall"
   },
   "399": {
@@ -6893,7 +6893,7 @@
    "transfers_in_at_change": 2,
    "transfers_out_at_change": 91,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "406": {
@@ -7161,11 +7161,11 @@
    "last_cost": 44,
    "last_change_utc": null,
    "transfers_in": 1854,
-   "transfers_out": 1668,
+   "transfers_out": 1669,
    "transfers_in_at_change": 1846,
    "transfers_out_at_change": 1663,
-   "delta_net": 3,
-   "progress_pct": 36.7,
+   "delta_net": 2,
+   "progress_pct": 24.4,
    "direction": "rise"
   },
   "422": {
@@ -7233,7 +7233,7 @@
    "transfers_in_at_change": 2310,
    "transfers_out_at_change": 3502,
    "delta_net": -4,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "426": {
@@ -7262,11 +7262,11 @@
    "cost": 60,
    "last_cost": 60,
    "last_change_utc": null,
-   "transfers_in": 25640,
-   "transfers_out": 6630,
+   "transfers_in": 25642,
+   "transfers_out": 6631,
    "transfers_in_at_change": 25574,
    "transfers_out_at_change": 6583,
-   "delta_net": 19,
+   "delta_net": 20,
    "progress_pct": 200,
    "direction": "rise"
   },
@@ -7330,11 +7330,11 @@
    "cost": 93,
    "last_cost": 93,
    "last_change_utc": null,
-   "transfers_in": 21572,
+   "transfers_in": 21574,
    "transfers_out": 15427,
    "transfers_in_at_change": 21452,
    "transfers_out_at_change": 15416,
-   "delta_net": 109,
+   "delta_net": 111,
    "progress_pct": 200,
    "direction": "rise"
   },
@@ -7352,7 +7352,7 @@
    "transfers_in_at_change": 12783,
    "transfers_out_at_change": 10219,
    "delta_net": -24,
-   "progress_pct": -0.6,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "433": {
@@ -7420,7 +7420,7 @@
    "transfers_in_at_change": 238,
    "transfers_out_at_change": 1299,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "437": {
@@ -7658,7 +7658,7 @@
    "transfers_in_at_change": 5331,
    "transfers_out_at_change": 6305,
    "delta_net": -6,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "451": {
@@ -7726,7 +7726,7 @@
    "transfers_in_at_change": 9675,
    "transfers_out_at_change": 23074,
    "delta_net": -11,
-   "progress_pct": -0.3,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "455": {
@@ -7794,7 +7794,7 @@
    "transfers_in_at_change": 123,
    "transfers_out_at_change": 170,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "459": {
@@ -7862,7 +7862,7 @@
    "transfers_in_at_change": 5789,
    "transfers_out_at_change": 6515,
    "delta_net": -7,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "463": {
@@ -7993,11 +7993,11 @@
    "cost": 118,
    "last_cost": 118,
    "last_change_utc": null,
-   "transfers_in": 15290,
+   "transfers_in": 15292,
    "transfers_out": 29966,
    "transfers_in_at_change": 15216,
    "transfers_out_at_change": 29953,
-   "delta_net": 61,
+   "delta_net": 63,
    "progress_pct": 200,
    "direction": "rise"
   },
@@ -8049,7 +8049,7 @@
    "transfers_in_at_change": 2643,
    "transfers_out_at_change": 5781,
    "delta_net": -6,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "474": {
@@ -8066,7 +8066,7 @@
    "transfers_in_at_change": 46,
    "transfers_out_at_change": 5903,
    "delta_net": -3,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "475": {
@@ -8163,12 +8163,12 @@
    "cost": 44,
    "last_cost": 44,
    "last_change_utc": null,
-   "transfers_in": 469,
+   "transfers_in": 470,
    "transfers_out": 164,
    "transfers_in_at_change": 461,
    "transfers_out_at_change": 159,
-   "delta_net": 3,
-   "progress_pct": 37,
+   "delta_net": 4,
+   "progress_pct": 49.3,
    "direction": "rise"
   },
   "481": {
@@ -8236,7 +8236,7 @@
    "transfers_in_at_change": 465,
    "transfers_out_at_change": 679,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.7,
    "direction": "fall"
   },
   "485": {
@@ -8270,7 +8270,7 @@
    "transfers_in_at_change": 64,
    "transfers_out_at_change": 57,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "487": {
@@ -8367,12 +8367,12 @@
    "cost": 43,
    "last_cost": 43,
    "last_change_utc": null,
-   "transfers_in": 189,
+   "transfers_in": 190,
    "transfers_out": 2309,
    "transfers_in_at_change": 187,
    "transfers_out_at_change": 2308,
-   "delta_net": 1,
-   "progress_pct": 12.2,
+   "delta_net": 2,
+   "progress_pct": 24.5,
    "direction": "rise"
   },
   "493": {
@@ -8389,7 +8389,7 @@
    "transfers_in_at_change": 181,
    "transfers_out_at_change": 154,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "494": {
@@ -8508,7 +8508,7 @@
    "transfers_in_at_change": 1599,
    "transfers_out_at_change": 6583,
    "delta_net": -4,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "501": {
@@ -8763,7 +8763,7 @@
    "transfers_in_at_change": 395,
    "transfers_out_at_change": 3539,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "516": {
@@ -8797,7 +8797,7 @@
    "transfers_in_at_change": 3852,
    "transfers_out_at_change": 3811,
    "delta_net": -3,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "518": {
@@ -8848,7 +8848,7 @@
    "transfers_in_at_change": 1783,
    "transfers_out_at_change": 1994,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.4,
    "direction": "fall"
   },
   "521": {
@@ -8865,7 +8865,7 @@
    "transfers_in_at_change": 55,
    "transfers_out_at_change": 3802,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.2,
    "direction": "fall"
   },
   "522": {
@@ -8899,7 +8899,7 @@
    "transfers_in_at_change": 4409,
    "transfers_out_at_change": 3851,
    "delta_net": -8,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "524": {
@@ -9018,7 +9018,7 @@
    "transfers_in_at_change": 14954,
    "transfers_out_at_change": 14039,
    "delta_net": -26,
-   "progress_pct": -0.7,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "531": {
@@ -9035,7 +9035,7 @@
    "transfers_in_at_change": 53,
    "transfers_out_at_change": 51,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "532": {
@@ -9052,7 +9052,7 @@
    "transfers_in_at_change": 231,
    "transfers_out_at_change": 790,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.7,
    "direction": "fall"
   },
   "533": {
@@ -9188,7 +9188,7 @@
    "transfers_in_at_change": 2187,
    "transfers_out_at_change": 2143,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "541": {
@@ -9205,7 +9205,7 @@
    "transfers_in_at_change": 21,
    "transfers_out_at_change": 52,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "542": {
@@ -9290,7 +9290,7 @@
    "transfers_in_at_change": 126,
    "transfers_out_at_change": 178,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "547": {
@@ -9341,7 +9341,7 @@
    "transfers_in_at_change": 7614,
    "transfers_out_at_change": 7308,
    "delta_net": -5,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "550": {
@@ -9353,12 +9353,12 @@
    "cost": 54,
    "last_cost": 54,
    "last_change_utc": null,
-   "transfers_in": 19776,
+   "transfers_in": 19777,
    "transfers_out": 8710,
    "transfers_in_at_change": 19741,
    "transfers_out_at_change": 8676,
-   "delta_net": 1,
-   "progress_pct": 11.1,
+   "delta_net": 2,
+   "progress_pct": 22.2,
    "direction": "rise"
   },
   "551": {
@@ -9375,7 +9375,7 @@
    "transfers_in_at_change": 9907,
    "transfers_out_at_change": 11013,
    "delta_net": -12,
-   "progress_pct": -0.3,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "552": {
@@ -9405,11 +9405,11 @@
    "last_cost": 70,
    "last_change_utc": null,
    "transfers_in": 30474,
-   "transfers_out": 29123,
+   "transfers_out": 29124,
    "transfers_in_at_change": 30471,
    "transfers_out_at_change": 29066,
-   "delta_net": -54,
-   "progress_pct": -1.3,
+   "delta_net": -55,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "554": {
@@ -9426,7 +9426,7 @@
    "transfers_in_at_change": 8399,
    "transfers_out_at_change": 19537,
    "delta_net": -3,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "555": {
@@ -9443,7 +9443,7 @@
    "transfers_in_at_change": 6224,
    "transfers_out_at_change": 3542,
    "delta_net": -4,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "556": {
@@ -9557,12 +9557,12 @@
    "cost": 50,
    "last_cost": 50,
    "last_change_utc": null,
-   "transfers_in": 1170,
+   "transfers_in": 1171,
    "transfers_out": 530,
    "transfers_in_at_change": 1168,
    "transfers_out_at_change": 523,
-   "delta_net": -5,
-   "progress_pct": -0.1,
+   "delta_net": -4,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "563": {
@@ -9715,7 +9715,7 @@
    "transfers_in_at_change": 6331,
    "transfers_out_at_change": 7919,
    "delta_net": -6,
-   "progress_pct": -0.2,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "572": {
@@ -9732,7 +9732,7 @@
    "transfers_in_at_change": 5539,
    "transfers_out_at_change": 5121,
    "delta_net": -4,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "573": {
@@ -9851,7 +9851,7 @@
    "transfers_in_at_change": 65,
    "transfers_out_at_change": 325,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.6,
    "direction": "fall"
   },
   "580": {
@@ -9902,7 +9902,7 @@
    "transfers_in_at_change": 36,
    "transfers_out_at_change": 21,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "583": {
@@ -10021,7 +10021,7 @@
    "transfers_in_at_change": 691,
    "transfers_out_at_change": 742,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "590": {
@@ -10106,7 +10106,7 @@
    "transfers_in_at_change": 256,
    "transfers_out_at_change": 330,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.8,
    "direction": "fall"
   },
   "595": {
@@ -10361,7 +10361,7 @@
    "transfers_in_at_change": 78,
    "transfers_out_at_change": 84,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "610": {
@@ -10475,12 +10475,12 @@
    "cost": 54,
    "last_cost": 54,
    "last_change_utc": null,
-   "transfers_in": 1540,
+   "transfers_in": 1542,
    "transfers_out": 711,
    "transfers_in_at_change": 1522,
    "transfers_out_at_change": 709,
-   "delta_net": 16,
-   "progress_pct": 195.7,
+   "delta_net": 18,
+   "progress_pct": 200,
    "direction": "rise"
   },
   "617": {
@@ -10514,7 +10514,7 @@
    "transfers_in_at_change": 432,
    "transfers_out_at_change": 520,
    "delta_net": -5,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "619": {
@@ -10582,7 +10582,7 @@
    "transfers_in_at_change": 353,
    "transfers_out_at_change": 480,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -110.6,
    "direction": "fall"
   },
   "623": {
@@ -10633,7 +10633,7 @@
    "transfers_in_at_change": 5794,
    "transfers_out_at_change": 5055,
    "delta_net": -4,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "626": {
@@ -10718,7 +10718,7 @@
    "transfers_in_at_change": 1611,
    "transfers_out_at_change": 1836,
    "delta_net": -5,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "631": {
@@ -10735,7 +10735,7 @@
    "transfers_in_at_change": 2585,
    "transfers_out_at_change": 926,
    "delta_net": -20,
-   "progress_pct": -0.5,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "632": {
@@ -10752,7 +10752,7 @@
    "transfers_in_at_change": 2107,
    "transfers_out_at_change": 2903,
    "delta_net": -3,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "633": {
@@ -10820,7 +10820,7 @@
    "transfers_in_at_change": 36,
    "transfers_out_at_change": 26,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "637": {
@@ -10905,7 +10905,7 @@
    "transfers_in_at_change": 308,
    "transfers_out_at_change": 172,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "642": {
@@ -10973,7 +10973,7 @@
    "transfers_in_at_change": 448,
    "transfers_out_at_change": 135,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "646": {
@@ -11003,11 +11003,11 @@
    "last_cost": 38,
    "last_change_utc": null,
    "transfers_in": 7896,
-   "transfers_out": 5633,
+   "transfers_out": 5634,
    "transfers_in_at_change": 7882,
    "transfers_out_at_change": 5625,
-   "delta_net": 6,
-   "progress_pct": 72.3,
+   "delta_net": 5,
+   "progress_pct": 60.3,
    "direction": "rise"
   },
   "648": {
@@ -11019,11 +11019,11 @@
    "cost": 62,
    "last_cost": 62,
    "last_change_utc": null,
-   "transfers_in": 5419,
+   "transfers_in": 5420,
    "transfers_out": 1697,
    "transfers_in_at_change": 5347,
    "transfers_out_at_change": 1683,
-   "delta_net": 58,
+   "delta_net": 59,
    "progress_pct": 200,
    "direction": "rise"
   },
@@ -11036,8 +11036,8 @@
    "cost": 64,
    "last_cost": 64,
    "last_change_utc": null,
-   "transfers_in": 31009,
-   "transfers_out": 21227,
+   "transfers_in": 31010,
+   "transfers_out": 21228,
    "transfers_in_at_change": 30889,
    "transfers_out_at_change": 21196,
    "delta_net": 89,
@@ -11075,7 +11075,7 @@
    "transfers_in_at_change": 1374,
    "transfers_out_at_change": 1163,
    "delta_net": -4,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "652": {
@@ -11109,7 +11109,7 @@
    "transfers_in_at_change": 29,
    "transfers_out_at_change": 16,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111.1,
    "direction": "fall"
   },
   "654": {
@@ -11126,7 +11126,7 @@
    "transfers_in_at_change": 1338,
    "transfers_out_at_change": 222,
    "delta_net": -4,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "655": {
@@ -11190,11 +11190,11 @@
    "last_cost": 77,
    "last_change_utc": null,
    "transfers_in": 44489,
-   "transfers_out": 11426,
+   "transfers_out": 11428,
    "transfers_in_at_change": 44438,
    "transfers_out_at_change": 11372,
-   "delta_net": -3,
-   "progress_pct": -0.1,
+   "delta_net": -5,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "659": {
@@ -11245,7 +11245,7 @@
    "transfers_in_at_change": 585,
    "transfers_out_at_change": 487,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "662": {
@@ -11513,11 +11513,11 @@
    "last_cost": 106,
    "last_change_utc": null,
    "transfers_in": 45985,
-   "transfers_out": 12562,
+   "transfers_out": 12563,
    "transfers_in_at_change": 45950,
    "transfers_out_at_change": 12512,
-   "delta_net": -15,
-   "progress_pct": -0.3,
+   "delta_net": -16,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "678": {
@@ -11534,7 +11534,7 @@
    "transfers_in_at_change": 601,
    "transfers_out_at_change": 416,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "679": {
@@ -11568,7 +11568,7 @@
    "transfers_in_at_change": 505,
    "transfers_out_at_change": 427,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111,
    "direction": "fall"
   },
   "681": {
@@ -11580,12 +11580,12 @@
    "cost": 88,
    "last_cost": 88,
    "last_change_utc": null,
-   "transfers_in": 19999,
-   "transfers_out": 6300,
+   "transfers_in": 20000,
+   "transfers_out": 6301,
    "transfers_in_at_change": 19983,
    "transfers_out_at_change": 6273,
    "delta_net": -11,
-   "progress_pct": -0.3,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "682": {
@@ -11653,7 +11653,7 @@
    "transfers_in_at_change": 417,
    "transfers_out_at_change": 317,
    "delta_net": -2,
-   "progress_pct": -0.1,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "686": {
@@ -11721,7 +11721,7 @@
    "transfers_in_at_change": 23,
    "transfers_out_at_change": 15,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111.1,
    "direction": "fall"
   },
   "690": {
@@ -11840,7 +11840,7 @@
    "transfers_in_at_change": 21,
    "transfers_out_at_change": 13,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111.1,
    "direction": "fall"
   },
   "697": {
@@ -11853,11 +11853,11 @@
    "last_cost": 50,
    "last_change_utc": null,
    "transfers_in": 33,
-   "transfers_out": 7,
+   "transfers_out": 8,
    "transfers_in_at_change": 33,
    "transfers_out_at_change": 4,
-   "delta_net": -3,
-   "progress_pct": -0.1,
+   "delta_net": -4,
+   "progress_pct": -200,
    "direction": "fall"
   },
   "698": {
@@ -12180,7 +12180,7 @@
    "transfers_in_at_change": 4,
    "transfers_out_at_change": 1,
    "delta_net": -1,
-   "progress_pct": 0,
+   "progress_pct": -111.1,
    "direction": "fall"
   },
   "717": {
@@ -12206,16 +12206,16 @@
    "club": "ETT",
    "position": "MID",
    "selected_by": 0,
-   "cost": 44,
-   "last_cost": 44,
-   "last_change_utc": null,
+   "cost": 43,
+   "last_cost": 43,
+   "last_change_utc": "2026-12-24T03:05:45.919Z",
    "transfers_in": 5,
    "transfers_out": 2,
    "transfers_in_at_change": 5,
-   "transfers_out_at_change": 1,
-   "delta_net": -1,
+   "transfers_out_at_change": 2,
+   "delta_net": 0,
    "progress_pct": 0,
-   "direction": "fall"
+   "direction": "rise"
   },
   "719": {
    "element": 719,

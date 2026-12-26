@@ -126,7 +126,8 @@ jobs:
       # step that ran but wrote no file (the counter said the deadline is still
       # too far away, or it crashed), and a scheduled fire whose gate said skip
       # for both leagues — that last one is not a failure, it is the normal
-      # "nothing to count yet", and the skip alert below is what reports it.
+      # "nothing to count yet": it exits 0, prints the line above, and sends
+      # nothing to the phone. A skip is a log line now, not a message.
       # "Already counted" is accepted as a real outcome, so a manual run on a
       # round that is already in the file is not a red run. Runs after "Save the
       # numbers" so a league that did write its file is still committed before
@@ -174,6 +175,75 @@ jobs:
       # the counter's own log lines (a station that kept its old count is only
       # named there). Never fails the run; with no Telegram secrets it prints one
       # line and exits 0.
+      # The phone policy: two kinds of message and nothing else.
+      #
+      #   ✅ a real update — a round or a deadline actually pulled and written;
+      #   ❌ a real failure or an overdue update.
+      #
+      # A gate that skipped because nothing was due says so in this log and
+      # never reaches the phone. The same failure is not repeated while it is
+      # still the same failure: the state below keeps one line per alert key
+      # (kind + target + reason) with the time it was sent, and the same key is
+      # silent for ALERT_COOLDOWN_SECONDS (six hours). The state travels between
+      # runs in the Actions cache — no repo file, no new secret — and it is only
+      # written after Telegram accepted the message, so an outage of Telegram
+      # does not silence the next attempt.
+      - name: Restore the alert state
+        id: alertstate
+        if: always() && !cancelled()
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/alert-state
+          key: alert-state-${{ github.run_id }}
+          restore-keys: |
+            alert-state-
+
+      - name: Alert helpers
+        if: always() && !cancelled()
+        run: |
+          set -uo pipefail
+          D="$RUNNER_TEMP/alert-state"
+          mkdir -p "$D"
+          cat > "$D/notify.sh" <<'NOTIFY'
+          #!/usr/bin/env bash
+          # alert_once <key> <text>  — sends the text unless the same key went out
+          # in the last ALERT_COOLDOWN_SECONDS. Returns 0 when it sent, 1 when it
+          # stayed silent (cooling down, or Telegram refused).
+          ALERT_STATE="${ALERT_STATE:-/tmp/alert-state/state}"
+          ALERT_COOLDOWN_SECONDS="${ALERT_COOLDOWN_SECONDS:-21600}"
+          alert_once() {
+            key="$1"; text="$2"; now=$(date +%s)
+            if [ -f "$ALERT_STATE" ]; then
+              last=$(grep -F "${key}|" "$ALERT_STATE" | tail -n 1 | cut -d'|' -f2 || true)
+              case "$last" in ''|*[!0-9]*) last=0 ;; esac
+              if [ $(( now - last )) -lt "$ALERT_COOLDOWN_SECONDS" ]; then
+                echo "alert ${key} was sent $(( now - last ))s ago — cooling down, nothing sent."
+                return 1
+              fi
+            fi
+            if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
+              echo "Telegram secrets are not set — nothing sent."
+              return 1
+            fi
+            if curl -sS --fail-with-body --max-time 20 -X POST \
+              "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=${text}" \
+              --data-urlencode "disable_web_page_preview=true"; then
+              grep -vF "${key}|" "$ALERT_STATE" > "${ALERT_STATE}.tmp" 2>/dev/null || true
+              mv "${ALERT_STATE}.tmp" "$ALERT_STATE" 2>/dev/null || true
+              printf '%s|%s\n' "$key" "$now" >> "$ALERT_STATE"
+              echo "sent ${key}"
+              return 0
+            fi
+            echo "Telegram refused the message — the state is not saved, the next fire tries again."
+            return 1
+          }
+          NOTIFY
+          chmod +x "$D/notify.sh"
+          echo "alert helpers ready in $D"
+
       - name: Alert on pending stations
         id: pending
         if: success()
@@ -182,10 +252,6 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -uo pipefail
-          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
-            echo "Telegram secrets are not set — skipping the pending-station alert."
-            exit 0
-          fi
           BODY=""
           for LG in EPL ROSHN; do
             F="stations/${LG}.json"
@@ -209,90 +275,57 @@ jobs:
             exit 0
           fi
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          TEXT="⚠️ محطات الترتيب فيها عدّ ناقص (pending)"$'\n'"${BODY}"$'\n'"التشغيل: ${RUN_URL}"
-          echo "Sending the pending-station alert:"
+          TEXT="❌ محطات الترتيب فيها عدّ ناقص (pending)"$'\n'"${BODY}"$'\n'"التشغيل: ${RUN_URL}"
+          KEY="pending:$(printf '%s' "$BODY" | md5sum | cut -d' ' -f1)"
+          echo "Pending stations — alert key ${KEY}:"
           printf '%s\n' "$TEXT"
-          curl -sS --fail-with-body --max-time 20 -X POST \
-            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=${TEXT}" \
-            --data-urlencode "disable_web_page_preview=true" || true
-      # Gate-skip alert with a cooldown. The gate has continue-on-error on
-      # purpose, so a quiet "skip" — and a crashed check, which also lands here —
-      # used to leave a green run that said nothing at all. This step tells the
-      # phone once, then keeps quiet: the last alert is kept in the Actions cache
-      # (no repo file, no new secret), and the same message is suppressed for
-      # SKIP_ALERT_COOLDOWN_MINUTES (6 hours). A different message — a new round,
-      # or the gate now printing an error — sends immediately. If Telegram is
-      # down the state is not saved, so the next fire tries again.
-      - name: Restore the skip-alert state
-        id: skipstate
-        if: success() && github.event_name == 'schedule' && steps.gate.outputs.epl == 'skip' && steps.gate.outputs.roshn == 'skip'
-        uses: actions/cache/restore@v4
-        with:
-          path: ${{ runner.temp }}/skip-alert
-          key: skip-alert-${{ github.run_id }}
-          restore-keys: |
-            skip-alert-
-      - name: Alert when the gate skipped
-        id: skipalert
-        if: success() && github.event_name == 'schedule' && steps.gate.outputs.epl == 'skip' && steps.gate.outputs.roshn == 'skip'
+          # shellcheck source=/dev/null
+          . "$RUNNER_TEMP/alert-state/notify.sh"
+          ALERT_STATE="$RUNNER_TEMP/alert-state/state" alert_once "$KEY" "$TEXT" || true
+      # ✅ A run that really changed data. Nothing is sent for "started",
+      # "checked" or "nothing to count": those are log lines. The message names
+      # the round each competition actually wrote, and the same round is not
+      # announced twice.
+      - name: Alert on a real update
+        id: updated
+        if: success() && !cancelled()
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          SKIP_ALERT_COOLDOWN_MINUTES: "360"
         run: |
           set -uo pipefail
-          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
-            echo "Telegram secrets are not set — skipping the gate-skip alert."
+          LOG="$RUNNER_TEMP/crawl.log"
+          WROTE=""
+          for LG in EPL ROSHN; do
+            [ -f "$LOG" ] || continue
+            if grep -qF "${LG}: wrote " "$LOG"; then
+              GW=$(jq -r '.gw // "?"' "stations/${LG}.json" 2>/dev/null || echo "?")
+              WROTE="${WROTE}• ${LG} — جولة ${GW}"$'\n'
+            fi
+          done
+          WROTE=$(printf '%s' "$WROTE" | sed '/^$/d')
+          if [ -z "$WROTE" ]; then
+            echo "Nothing was written in this run — no success message."
             exit 0
           fi
-          EPL_GW=$(jq -r '.gw // "?"' stations/EPL.json 2>/dev/null || echo "?")
-          ROSHN_GW=$(jq -r '.gw // "?"' stations/ROSHN.json 2>/dev/null || echo "?")
-          BODY="⚠️ محطات الترتيب: البوابة خرجت skip — التشغيل ده ما عدّش حاجة"$'\n'
-          BODY="${BODY}الدوري: EPL و ROSHN"$'\n'
-          BODY="${BODY}آخر جولة متسجلة: EPL جولة ${EPL_GW} · ROSHN جولة ${ROSHN_GW}"$'\n'
-          ERR=$(cat "$RUNNER_TEMP/gate-epl.err" "$RUNNER_TEMP/gate-roshn.err" 2>/dev/null | grep -v '^[[:space:]]*$' | head -n 1 || true)
-          if [ -n "$ERR" ]; then
-            BODY="${BODY}خطأ من البوابة: ${ERR}"$'\n'
-          fi
-          STATE_DIR="$RUNNER_TEMP/skip-alert"
-          STATE="$STATE_DIR/state"
-          mkdir -p "$STATE_DIR"
-          NOW=$(date +%s)
-          FP=$(printf '%s' "$BODY" | md5sum | cut -d' ' -f1)
-          if [ -f "$STATE" ]; then
-            LAST_TS=$(cut -d'|' -f1 "$STATE" 2>/dev/null || echo 0)
-            LAST_FP=$(cut -d'|' -f2 "$STATE" 2>/dev/null || echo "")
-            case "$LAST_TS" in ''|*[!0-9]*) LAST_TS=0 ;; esac
-            AGE=$(( NOW - LAST_TS ))
-            if [ "$LAST_FP" = "$FP" ] && [ "$AGE" -lt $(( SKIP_ALERT_COOLDOWN_MINUTES * 60 )) ]; then
-              echo "Same gate-skip message already sent ${AGE}s ago — cooling down ${SKIP_ALERT_COOLDOWN_MINUTES} min, nothing sent."
-              exit 0
-            fi
-          fi
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          TEXT="${BODY}التشغيل: ${RUN_URL}"
-          echo "Sending the gate-skip alert:"
+          TEXT="✅ تم تحديث محطات الترتيب"$'\n'"${WROTE}"$'\n'"التشغيل: ${RUN_URL}"
+          KEY="success:$(printf '%s' "$WROTE" | md5sum | cut -d' ' -f1)"
+          echo "Real update — alert key ${KEY}:"
           printf '%s\n' "$TEXT"
-          if curl -sS --fail-with-body --max-time 20 -X POST \
-            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=${TEXT}" \
-            --data-urlencode "disable_web_page_preview=true"; then
-            printf '%s|%s\n' "$NOW" "$FP" > "$STATE"
-            echo "sent=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Telegram send failed — the state is not saved, so the next fire tries again."
-          fi
-      - name: Save the skip-alert state
-        id: skipsave
-        if: success() && steps.skipalert.outputs.sent == 'true'
+          # shellcheck source=/dev/null
+          . "$RUNNER_TEMP/alert-state/notify.sh"
+          ALERT_STATE="$RUNNER_TEMP/alert-state/state" alert_once "$KEY" "$TEXT" || true
+
+      - name: Save the alert state
+        id: alertstatesave
+        if: always() && !cancelled()
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
-          path: ${{ runner.temp }}/skip-alert
-          key: skip-alert-${{ github.run_id }}
+          path: ${{ runner.temp }}/alert-state
+          key: alert-state-${{ github.run_id }}
+
       # Failure alert. Deliberately the last step and never allowed to fail the
       # run itself: with no secrets set it prints one line and exits 0, and the
       # curl ends in `|| true` so a Telegram outage cannot change the outcome.
@@ -325,13 +358,14 @@ jobs:
           if [ "$LEAGUE" = "EPL" ]; then GW="جولة ${EPL_GW}"; fi
           if [ "$LEAGUE" = "ROSHN" ]; then GW="جولة ${ROSHN_GW}"; fi
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          TEXT="⚠️ محطات الترتيب فشلت"$'\n'"الدوري: ${LEAGUE} (${GW})"$'\n'"الخطوة: ${FAILED}"$'\n'"التشغيل: ${RUN_URL}"
-          echo "Sending the alert: ${LEAGUE} / ${FAILED}"
-          curl -sS --fail-with-body --max-time 20 -X POST \
-            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=${TEXT}" \
-            --data-urlencode "disable_web_page_preview=true" || true
+          TEXT="❌ محطات الترتيب فشلت"$'\n'"الدوري: ${LEAGUE} (${GW})"$'\n'"الخطوة: ${FAILED}"$'\n'"التشغيل: ${RUN_URL}"
+          # kind:target:reason — the step that failed is the reason, the league
+          # is the target, so a second failure of another step is its own message.
+          KEY="failure:${LEAGUE}:${FAILED}"
+          echo "Sending the alert: ${LEAGUE} / ${FAILED} (key ${KEY})"
+          # shellcheck source=/dev/null
+          . "$RUNNER_TEMP/alert-state/notify.sh"
+          ALERT_STATE="$RUNNER_TEMP/alert-state/state" alert_once "$KEY" "$TEXT" || true
   # ---------------------------------------------------------------------------
   # Hourly price snapshot for «تغيّر الأسعار», added inside this workflow on
   # purpose: GitHub has been honouring this workflow's schedule (runs #176-#186)

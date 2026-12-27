@@ -1,15 +1,15 @@
 {
  "league": "EPL",
- "updatedAt": "2026-12-27T00:05:45.892Z",
+ "updatedAt": "2026-12-27T00:11:29.281Z",
  "observed_update_utc_hour": 0,
  "threshold": {
   "rise": 88400,
   "fall": 84373,
-  "calibrated": true,
-  "samples": 18,
-  "note": "calibrated from the moves this run saw"
+  "calibrated": false,
+  "samples": 0,
+  "note": "first guess — no move observed yet"
  },
- "moves": 18,
+ "moves": 0,
  "players": {
   "1": {
    "element": 1,

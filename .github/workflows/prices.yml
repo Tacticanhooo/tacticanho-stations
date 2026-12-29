@@ -34,7 +34,7 @@ jobs:
         # Uses the copy committed in this repo when the download fails (for
         # example before the app build that ships it is live).
         run: |
-          curl -fsSL https://tacticanho.vercel.app/stations/crawl-prices.mjs -o /tmp/crawl-prices.mjs \
+          curl -fsSL https://tacticanho.anno-boody.workers.dev/stations/crawl-prices.mjs -o /tmp/crawl-prices.mjs \
             && mv /tmp/crawl-prices.mjs crawl-prices.mjs \
             || test -f crawl-prices.mjs
 

@@ -45,7 +45,7 @@ jobs:
         id: download
         run: |
           set -euo pipefail
-          curl -fsSL "https://tacticanho.vercel.app/stations/crawl-stations.mjs" -o "$RUNNER_TEMP/crawl-stations.mjs"
+          curl -fsSL "https://tacticanho.anno-boody.workers.dev/stations/crawl-stations.mjs" -o "$RUNNER_TEMP/crawl-stations.mjs"
           head -n 1 "$RUNNER_TEMP/crawl-stations.mjs" | grep -q '^#!/usr/bin/env node'
           node --check "$RUNNER_TEMP/crawl-stations.mjs"
       - name: Gate
@@ -394,7 +394,7 @@ jobs:
         run: |
           set -uo pipefail
           P="$RUNNER_TEMP/crawl-prices.mjs"
-          if curl -fsSL "https://tacticanho.vercel.app/stations/crawl-prices.mjs" -o "$P"; then
+          if curl -fsSL "https://tacticanho.anno-boody.workers.dev/stations/crawl-prices.mjs" -o "$P"; then
             echo "tracker downloaded from the app"
           else
             echo "download failed — using the copy committed in this repo"

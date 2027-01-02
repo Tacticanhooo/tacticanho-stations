@@ -1,15 +1,15 @@
 {
  "league": "ROSHN",
- "updatedAt": "2027-01-02T03:05:58.724Z",
+ "updatedAt": "2027-01-02T03:13:23.523Z",
  "observed_update_utc_hour": 3,
  "threshold": {
   "rise": 1154,
   "fall": 42,
-  "calibrated": true,
-  "samples": 2,
-  "note": "calibrated from the moves this run saw"
+  "calibrated": false,
+  "samples": 0,
+  "note": "first guess — no move observed yet"
  },
- "moves": 2,
+ "moves": 0,
  "players": {
   "1": {
    "element": 1,
